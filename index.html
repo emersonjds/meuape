@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Meu apê em 3D</title>
-<meta name="description" content="Tour 3D por um apartamento com três decorações, oito estilos e as cores de 2027.">
+<meta name="description" content="Tour 3D por um apartamento com quatro decorações, oito estilos e as cores de 2027.">
 <link rel="stylesheet" href="/src/app/styles.css">
 </head>
 <body>
@@ -19,6 +19,7 @@
 <form id="panel" hidden aria-label="Decorar"><button type="button" id="close-panel">Fechar</button></form>
 <div id="labels"></div>
 <div class="bar" id="pad"><button data-move="forward" aria-label="Andar para a frente">▲</button><button data-move="turnLeft" aria-label="Virar à esquerda">◀</button><button data-move="back" aria-label="Andar para trás">▼</button><button data-move="turnRight" aria-label="Virar à direita">▶</button></div>
+<button id="sofa-bed" aria-pressed="false">Abrir sofá-cama</button>
 <nav class="bar" id="views" aria-label="Ambientes"></nav>
 <section id="tour-bar" hidden aria-label="Tour guiado">
 <div aria-live="polite"><b data-tour="room"></b> <span data-tour="step"></span><p data-tour="tip"></p></div>

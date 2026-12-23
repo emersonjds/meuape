@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { model } from '../../shared/scene/assets';
 import { CEILING, add, box, cyl, low, solid, split, up } from '../../shared/scene/primitives';
-import { chair, doubleBed, kitchenFixtures, legs, officeChair, pendant, pillow, slats, sofa, television } from '../furniture/furniture';
+import { chair, doubleBed, kitchenFixtures, legs, pendant, pillow, slats, sofa, television } from '../furniture/furniture';
+import { buildGamingOffice } from '../furniture/gaming-office';
 import { palette } from '../look/palette';
 
 export const buildSilver = () => {
@@ -69,18 +69,5 @@ export const buildSilver = () => {
   slats(4.822, 2.4, 3.45, .3, 1.9, 1); box(up, 4.84, 4.87, 1.25, 1.62, 2.44, 3.4, palette.blackGloss); box(low, 4.84, 4.87, 1.07, 1.25, 2.44, 3.4, palette.blackGloss);
   solid(4.8, 4.87, 2.4, 3.45);
 
-  // second bedroom: office plus single bed
-  split(2.55, 2.562, 0, CEILING, 2.2, 4.6, palette.accentWall);
-  box(low, 2.57, 3.14, .72, .75, 3.0, 4.42, palette.wood); box(low, 2.6, 3.1, 0, .72, 3.02, 3.05, palette.metal); box(low, 2.6, 3.1, .08, .72, 4.0, 4.4, palette.cabinet); for (const y of [.3, .51]) box(low, 3.1, 3.104, y, y + .006, 4.0, 4.4, palette.black);
-  model('book_encyclopedia_set_01', 2.67, 3.4, { y: 1.65, angle: Math.PI / 2, scale: .9, parent: up }); model('ceramic_vase_03', 2.68, 4.1, { y: 1.65, scale: .7, parent: up });
-  box(low, 2.68, 2.71, .92, 1.27, 3.2, 4.0, palette.blackGloss, .008); box(low, 2.71, 2.713, .935, 1.255, 3.215, 3.985, palette.screen); box(low, 2.63, 2.69, .75, 1.05, 3.57, 3.63, palette.metal); box(low, 2.6, 2.8, .75, .762, 3.45, 3.75, palette.metal);
-  box(low, 2.88, 3.01, .75, .768, 3.38, 3.8, palette.metal, .006); box(low, 2.9, 2.99, .75, .775, 3.88, 3.94, palette.black, .012); cyl(low, 2.72, 4.26, .75, .77, .06, palette.black); cyl(low, 2.72, 4.26, .77, 1.08, .008, palette.metal); cyl(low, 2.72, 4.26, 1.04, 1.16, .07, palette.glow, .04);
-  for (const y of [1.62, 1.98]) box(up, 2.562, 2.78, y, y + .03, 3.05, 4.4, palette.wood);
-  officeChair(3.32, 3.58);
-  solid(2.55, 3.14, 3.0, 4.6);
-  box(low, 3.78, 4.64, .1, .32, 2.68, 4.56, palette.cabinet, .02); box(low, 3.8, 4.62, .31, .5, 2.7, 4.54, palette.linen, .06); box(low, 3.77, 4.64, .36, .56, 2.67, 3.95, palette.cloth, .06); box(low, 3.765, 4.64, .4, .575, 2.75, 3.15, palette.leather, .05);
-  { const p = add(low, new RoundedBoxGeometry(.6, .14, .38, 5, .065), palette.linen, 4.2, .58, 4.3); p.rotation.x = .3; const q = add(low, new RoundedBoxGeometry(.42, .13, .3, 5, .06), palette.darkCloth, 4.2, .66, 4.17); q.rotation.x = .8; }
-  solid(3.76, 4.65, 2.66, 4.6);
-  { const rug = cyl(low, 3.5, 3.5, 0, .012, .5, palette.rugAlt); rug.scale.set(.75, 1, 1.4); }
-  box(up, 4.63, 4.65, 1.4, 1.95, 3.2, 3.95, palette.black); box(up, 4.626, 4.63, 1.43, 1.92, 3.23, 3.92, palette.leather); box(up, 4.622, 4.626, 1.5, 1.72, 3.35, 3.8, palette.metal);
+  buildGamingOffice();
 };

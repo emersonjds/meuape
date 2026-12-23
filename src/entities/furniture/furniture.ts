@@ -25,17 +25,6 @@ export const chair = (x: number, z: number, angle: number) => {
   for (const legX of [-.19, .17]) for (const legZ of [-.19, .17]) box(seat, legX, legX + .02, 0, .43, legZ, legZ + .02, palette.metal);
 };
 
-export const officeChair = (x: number, z: number) => {
-  const seat = new THREE.Group();
-  low.add(seat); seat.position.set(x, 0, z); seat.rotation.y = Math.PI + .2;
-  box(seat, -.23, .23, .43, .51, -.23, .23, palette.darkCloth, .035); box(seat, -.25, -.19, .56, 1.05, -.21, .21, palette.darkCloth, .03);
-  cyl(seat, 0, 0, .1, .43, .025, palette.metal); box(seat, -.25, -.2, .4, .6, -.03, .03, palette.metal);
-  for (let spoke = 0; spoke < 5; spoke++) {
-    const angle = spoke * Math.PI * .4, leg = box(seat, 0, .27, .06, .09, -.015, .015, palette.metal);
-    leg.position.set(Math.cos(angle) * .135, .075, Math.sin(angle) * .135); leg.rotation.y = -angle;
-  }
-};
-
 export const sofa = (cloth: Surface, feet: Surface) => {
   box(low, .02, .84, .1, .4, 2.68, 4.5, cloth, .05); box(low, .02, .24, .3, .84, 2.68, 4.5, cloth, .08);
   for (const z of [2.66, 4.34]) box(low, .02, .86, .1, .6, z, z + .18, cloth, .06);
@@ -145,4 +134,15 @@ export const laundryCupboard = (front: Surface) => {
   cupboard({ x: [1.8, 2.05], y: [0, CEILING], z: [.02, .56], face: '-x', front });
   cupboard({ x: [1.8, 2.41], y: [0, CEILING], z: [.56, 1.18], face: '-x', front });
   solid(1.8, 2.42, 0, 1.18);
+};
+
+export const wallPanels = (x: number, z0: number, z1: number, count: number) => {
+  const width = (z1 - z0) / count, line = .018;
+  for (let panel = 0; panel < count; panel++) {
+    const start = z0 + panel * width + .07, end = z0 + (panel + 1) * width - .07;
+    for (const [y0, y1] of [[.14, .9], [1.02, 2.34]] as const) {
+      for (const y of [y0, y1 - line]) split(x, x + .014, y, y + line, start, end, palette.accentWall);
+      for (const z of [start, end - line]) split(x, x + .014, y0, y1, z, z + line, palette.accentWall);
+    }
+  }
 };

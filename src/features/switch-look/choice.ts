@@ -3,7 +3,7 @@ import type { Look } from '../../entities/look/palette';
 import { styles, yearColors } from '../../entities/look/styles';
 
 export type Choice = { decor: DecorId; style: string; color: string };
-const initial: Choice = { decor: 'prata', style: styles[0].id, color: yearColors[0].id };
+const initial: Choice = { decor: 'noturno', style: styles[0].id, color: yearColors[0].id };
 
 export const readChoice = (flags: readonly string[]): Choice => ({
   decor: decorIds.find((id) => flags.includes(id)) ?? initial.decor,
