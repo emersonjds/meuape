@@ -66,8 +66,8 @@ export const buildSilver = () => {
   for (let i = 0; i < 6; i++) split(7.12, 7.188, .3, 1.24, 1.98 + i * .315, 2.285 + i * .315, palette.leather);
   for (const [a, b] of [[1.82, 2.14], [3.66, 3.98]]) { box(low, 6.82, 7.18, .22, .5, a, b, palette.metal, .012); box(low, 6.814, 6.82, .355, .362, a + .01, b - .01, palette.black); legs(6.84, 7.16, .22, a + .02, b - .02, palette.metal, .02); const z = (a + b) / 2; cyl(low, 7.02, z, .5, .52, .055, palette.black); cyl(low, 7.02, z, .52, .68, .01, palette.metal); cyl(low, 7.02, z, .66, .84, .1, palette.glow, .07); }
   solid(5.2, 7.2, 1.8, 4.0);
-  slats(4.822, 2.4, 3.45, .3, 1.9, 1); box(up, 4.84, 4.87, 1.25, 1.62, 2.44, 3.4, palette.blackGloss); box(low, 4.84, 4.87, 1.07, 1.25, 2.44, 3.4, palette.blackGloss);
-  solid(4.8, 4.87, 2.4, 3.45);
+  slats(4.872, 2.14, 3.45, 0, 2.2, 1); box(up, 4.89, 4.92, 1.25, 1.62, 2.44, 3.4, palette.blackGloss); box(low, 4.89, 4.92, 1.07, 1.25, 2.44, 3.4, palette.blackGloss);
+  solid(4.8, 4.92, 2.14, 3.45);
 
   buildOffice();
 };

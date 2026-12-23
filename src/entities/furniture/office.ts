@@ -83,7 +83,7 @@ const mediaWall = () => {
   controller(2.84, .48, 3.2, 1.3); controller(2.84, .48, 3.44, 1.8);
   niche({ x: [2.6, 2.86], y: [1.5, 1.88], z: [2.96, 3.9], face: '+x', shelves: 1 }); cupboard({ x: [2.6, 2.9], y: [1.88, CEILING], z: [2.96, 3.9], face: '+x', columns: 2 });
   books({ x: [2.64, 2.8], z: [3.32, 3.86], y: 1.52 }); headphones(2.73, 1.52, 3.12);
-  // full-height bookcase behind the door
+  // full-height bookcase beside the opening
   niche({ x: [2.562, 2.8], y: [0, CEILING], z: [2.24, 2.9], face: '+x', shelves: 7 });
   for (let shelf = 0; shelf < 7; shelf++) books({ x: [2.6, 2.77], z: [2.27, shelf % 2 ? 2.86 : 2.62], y: .02 + shelf * 2.48 / 7, height: .27, seed: shelf * 3 });
   solid(2.55, 2.93, 2.2, 3.93);
@@ -149,8 +149,8 @@ const restCorner = () => {
   cyl(low, 4.47, 3.52, .02, .5, .012, palette.metal); cyl(low, 4.47, 3.52, 0, .02, .11, palette.metal); cyl(low, 4.47, 3.52, .5, .52, .15, palette.wood);
   bookPile(4.46, .52, 3.52, 2);
   // reading lamp that reaches over the recliner
-  cyl(low, 4.54, 2.34, 0, .02, .11, palette.black); rod(low, [4.54, .02, 2.34], [4.54, 1.25, 2.34], .009, palette.black); rod(up, [4.54, 1.25, 2.34], [4.54, 1.62, 2.34], .009, palette.black); rod(up, [4.54, 1.62, 2.34], [4.4, 1.72, 2.52], .008, palette.black);
-  cyl(up, 4.39, 2.54, 1.6, 1.72, .085, palette.black, .035); cyl(up, 4.39, 2.54, 1.596, 1.601, .07, palette.glow).castShadow = false;
+  cyl(low, 4.52, 2.42, 0, .02, .11, palette.black); rod(low, [4.52, .02, 2.42], [4.52, 1.25, 2.42], .009, palette.black); rod(up, [4.52, 1.25, 2.42], [4.52, 1.62, 2.42], .009, palette.black); rod(up, [4.52, 1.62, 2.42], [4.38, 1.72, 2.6], .008, palette.black);
+  cyl(up, 4.37, 2.62, 1.6, 1.72, .085, palette.black, .035); cyl(up, 4.37, 2.62, 1.596, 1.601, .07, palette.glow).castShadow = false;
 };
 
 const eastWall = () => {
