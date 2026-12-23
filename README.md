@@ -8,10 +8,10 @@ Live: https://meuape-3d.netlify.app
 
 - **Decors** change the furniture: *Noturno* (black, graphite, brown and dark blue; opens first), *Prata* (silver, grey, black, brown), *Alto padrão* (walnut, marble, brass) and *Modulados* (fitted cupboards up to the ceiling; benches, poufs and beds double as storage).
 - **Styles** and **2027 colours** swap materials over any decor without rebuilding it.
-- **Bedroom 1** is a gaming office in every decor: gaming PC, 27" monitor, laptop stand, TV with a console, and a sofa that unfolds into a 1.21 × 1.90 m bed. With the bed open, the bedroom door does not close.
+- **Bedroom 1** is a gaming office in every decor: gaming PC, 27" monitor, laptop stand and TV with a console. The wall opposite the TV stays clear.
 - **Guided tour** walks through ten stops along collision-free paths. Dragging or pressing a key pauses it, so the visitor can look around and resume. With reduced motion enabled it cuts between stops.
 - **Free walk** with W A S D, arrow keys or on-screen buttons.
-- The address keeps the choice, for example `#modulados,japandi,aqua-splash`. Add a view (`sala`), `noite`, `medidas`, `cama` (unfolded sofa bed) or `tour` to open there.
+- The address keeps the choice, for example `#modulados,japandi,aqua-splash`. Add a view (`sala`), `noite`, `medidas` or `tour` to open there.
 
 ## Run
 

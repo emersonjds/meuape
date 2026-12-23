@@ -1,7 +1,5 @@
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { mergeStatic } from '../../shared/scene/merge';
-import { CEILING, add, box, cyl, foldAway, low, solid, split, up } from '../../shared/scene/primitives';
+import { CEILING, add, box, cyl, low, solid, split, up } from '../../shared/scene/primitives';
 import { palette } from '../look/palette';
 import { bookPile, books, hexagons } from './details';
 import { cupboard, niche, slats } from './furniture';
@@ -112,37 +110,10 @@ const desk = () => {
   solid(2.55, 3.84, 3.93, 4.6);
 };
 
-const cushion = (parent: THREE.Object3D, x: number, y: number, z: number, turn: number, tilt: number, material: THREE.Material, size = .4) => {
-  add(parent, new RoundedBoxGeometry(.13, size, size, 4, .06), material, x, y, z).rotation.set(0, turn, tilt);
-};
-
-const sofaBed = () => {
-  const closed = new THREE.Group(), open = new THREE.Group(), start = 2.66, end = 4.56, middle = (start + end) / 2;
-  box(closed, 3.9, 4.64, .06, .2, start, end, palette.cabinetAlt, .012);
-  for (const [z0, z1] of [[start, middle], [middle, end]]) {
-    box(closed, 3.87, 4.5, .2, .44, z0 + .003, z1 - .003, palette.sofa, .05);
-    const back = box(closed, 4.42, 4.6, .4, .84, z0 + .003, z1 - .003, palette.sofa, .06); back.rotation.z = -.1;
-  }
-  box(closed, 3.865, 3.875, .3, .306, start + .03, end - .03, palette.accentCloth);
-  cushion(closed, 4.36, .64, 2.9, .15, -.28, palette.accentCloth); cushion(closed, 4.3, .61, 3.16, -.1, -.35, palette.linen, .34); cushion(closed, 4.36, .64, 4.3, -.12, -.28, palette.leather);
-  box(closed, 3.862, 4.4, .432, .458, 3.62, 3.98, palette.cloth, .012); box(closed, 3.85, 3.868, .14, .45, 3.62, 3.98, palette.cloth, .008);
-  gamingChair(closed, 3.42, 3.6, -Math.PI / 2 + .25);
-
-  box(open, 3.46, 4.64, .06, .2, start, end, palette.cabinetAlt, .012);
-  for (const [x0, x1] of [[3.44, 4.04], [4.04, 4.64]]) box(open, x0, x1, .2, .42, start, end, palette.sofa, .05);
-  box(open, 3.45, 4.63, .41, .455, start + .01, end - .01, palette.linen, .02); box(open, 3.425, 4.645, .43, .5, 3.16, end - .02, palette.cloth, .03); box(open, 3.42, 4.647, .45, .515, 3.12, 3.4, palette.accentCloth, .03);
-  for (const x of [3.75, 4.33]) { const rest = add(open, new RoundedBoxGeometry(.5, .13, .36, 4, .06), palette.linen, x, .52, 2.87); rest.rotation.x = .16; }
-  gamingChair(open, 3.12, 3.64, -Math.PI / 2 - .3);
-  for (const pose of [closed, open]) { mergeStatic(pose); pose.userData.loose = true; low.add(pose); }
-  open.visible = false;
-  foldAway({ closed, open, footprint: [3.44, 4.65, start, end] });
-  solid(3.85, 4.65, start, 4.6);
-};
-
-// Second bedroom: desk under the window, TV wall, and a sofa that unfolds for a guest.
+// Second bedroom: desk under the window and TV wall, with the opposite side left clear.
 export const buildGamingOffice = () => {
   split(2.55, 2.562, 0, CEILING, 2.2, 4.6, palette.accentWall);
-  mediaWall(); desk(); sofaBed();
+  mediaWall(); desk(); gamingChair(low, 3.42, 3.6, -Math.PI / 2 + .25);
   box(low, 2.96, 3.84, 0, .014, 2.98, 3.9, palette.rugAlt);
   cupboard({ x: [4.33, 4.65], y: [1.95, CEILING], z: [2.66, 4.42], face: '-x', columns: 4, front: palette.cabinetAlt });
   box(up, 4.35, 4.63, 1.94, 1.95, 2.7, 4.38, palette.glow).castShadow = false;
