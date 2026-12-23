@@ -72,7 +72,7 @@ const GAP = .004;
 
 const divide = ([start, end]: Range, parts: number) => Array.from({ length: parts }, (_, index): Range => [start + (end - start) * index / parts, start + (end - start) * (index + 1) / parts]);
 
-// Fitted cupboard: flat fronts over a dark reveal, shadow gaps instead of handles.
+// Fitted cupboard: flat fronts over a dark reveal. Side by side leaves slide on two tracks; a single column holds drawers.
 export const cupboard = ({ x, y, z, face, columns = 1, rows = 1, front = palette.cabinet }: Volume & { columns?: number; rows?: number; front?: Surface }) => {
   const [x0, x1] = x, [z0, z1] = z;
   const alongZ = face.endsWith('x');
@@ -82,11 +82,12 @@ export const cupboard = ({ x, y, z, face, columns = 1, rows = 1, front = palette
     if (alongZ) split(face === '+x' ? x1 - far : x0 + near, face === '+x' ? x1 - near : x0 + far, bottom, top, z0 + margin, z1 - margin, material);
     else split(x0 + margin, x1 - margin, bottom, top, face === '+z' ? z1 - far : z0 + near, face === '+z' ? z1 - near : z0 + far, material);
   };
-  slice(FRONT, FRONT + GAP, GAP, palette.black);
-  slice(FRONT + GAP, alongZ ? x1 - x0 : z1 - z0, 0, front);
-  for (const [a, b] of divide(alongZ ? z : x, columns)) for (const [bottom, top] of divide(y, rows)) {
-    const start = a + GAP / 2, end = b - GAP / 2;
-    const [px0, px1, pz0, pz1] = face === '+x' ? [x1 - FRONT, x1, start, end] : face === '-x' ? [x0, x0 + FRONT, start, end] : face === '+z' ? [start, end, z1 - FRONT, z1] : [start, end, z0, z0 + FRONT];
+  const track = FRONT + GAP, body = columns > 1 ? track * 2 : track;
+  slice(body - GAP, body, GAP, palette.black);
+  slice(body, alongZ ? x1 - x0 : z1 - z0, 0, front);
+  for (const [column, [a, b]] of divide(alongZ ? z : x, columns).entries()) for (const [bottom, top] of divide(y, rows)) {
+    const start = a + GAP / 2, end = b - GAP / 2, near = column % 2 * track, far = near + FRONT;
+    const [px0, px1, pz0, pz1] = face === '+x' ? [x1 - far, x1 - near, start, end] : face === '-x' ? [x0 + near, x0 + far, start, end] : face === '+z' ? [start, end, z1 - far, z1 - near] : [start, end, z0 + near, z0 + far];
     split(px0, px1, bottom + GAP / 2, top - GAP / 2, pz0, pz1, front);
   }
   store((x1 - x0) * (y[1] - y[0]) * (z1 - z0));
@@ -138,13 +139,13 @@ export const fittedKitchen = ({ hiddenFridge, upper }: { hiddenFridge: boolean; 
   else {
     box(low, 0, .64, .02, 1.8, 1.93, 2.55, palette.metal, .015); box(low, .641, .646, .66, .67, 1.93, 2.55, palette.black);
     box(low, .65, .67, .75, 1.35, 1.99, 2.01, palette.black); box(low, .65, .67, .3, .6, 1.99, 2.01, palette.black);
-    cupboard({ x: [0, .6], y: [1.84, CEILING], z: [1.92, 2.56], face: '+x', front: upper });
+    cupboard({ x: [0, .6], y: [1.84, CEILING], z: [1.92, 2.56], face: '+x', columns: 2, front: upper });
   }
   solid(0, .66, 0, 2.58);
 };
 
 export const laundryCupboard = (front: Surface) => {
-  cupboard({ x: [1.8, 2.05], y: [0, CEILING], z: [.02, .56], face: '-x', front });
+  cupboard({ x: [1.824, 2.05], y: [0, CEILING], z: [.02, .56], face: '-x', front });
   cupboard({ x: [1.8, 2.41], y: [0, CEILING], z: [.56, 1.18], face: '-x', front });
   solid(1.8, 2.42, 0, 1.18);
 };

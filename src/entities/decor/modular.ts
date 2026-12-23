@@ -45,7 +45,7 @@ export const buildModular = () => {
   split(7.185, 7.2, 0, CEILING, 1.8, 4.1, palette.wood); box(low, 4.98, 7.1, 0, .016, 1.98, 3.6, palette.rug);
   doubleBed(palette.cabinet); cupboard({ x: [5.3, 7.1], y: [.05, .33], z: [2.18, 3.62], face: '-x', columns: 2 }); pillow(6.68, .73, 2.9, .32, palette.accentCloth, 0, -.45);
   cupboard({ x: [6.84, 7.185], y: [1.78, CEILING], z: [1.8, 3.66], face: '-x', columns: 4 }); box(up, 6.86, 7.18, 1.768, 1.78, 1.84, 3.62, palette.glow).castShadow = false;
-  cupboard({ x: [6.74, 7.185], y: [0, CEILING], z: [3.66, 3.99], face: '-x', rows: 2 });
+  niche({ x: [6.74, 7.185], y: [0, CEILING], z: [3.66, 3.99], face: '-x', shelves: 6 });
   cupboard({ x: [6.84, 7.185], y: [.2, .52], z: [1.82, 2.14], face: '-x', rows: 2 }); model('ceramic_vase_02', 7.02, 1.98, { y: .52, scale: .6 });
   solid(5.2, 7.2, 1.8, 4);
   slats(4.872, 2.14, 3.7, 0, 2.2, 1); television(4.89, 1, 2.44, 3.4, 1.05); cupboard({ x: [4.86, 5.04], y: [.42, .62], z: [2.24, 3.7], face: '+x', columns: 3 }); solid(4.8, 5.04, 2.14, 3.7);
