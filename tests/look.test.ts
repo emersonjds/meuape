@@ -18,7 +18,7 @@ it('layers the year colour over the style and the style over the decor', () => {
 it('keeps the choice in the address', () => {
   const choice = { decor: 'alto-padrao', style: 'boho', color: 'pedra-natural' } as const;
   expect(readChoice(choiceHash(choice).slice(1).split(','))).toEqual(choice);
-  expect(readChoice(['sala'])).toEqual({ decor: 'prata', style: 'original', color: 'sem-cor' });
+  expect(readChoice(['sala'])).toEqual({ decor: 'noturno', style: 'original', color: 'sem-cor' });
   expect(looksOf({ decor: 'prata', style: 'x', color: 'y' })).toEqual([{}, {}, {}]);
 });
 

@@ -1,16 +1,17 @@
 # Meu apê em 3D
 
-A walkable 3D apartment that runs in the browser: three furnishing layouts, eight styles, the 2027 paint colours and a guided tour.
+A walkable 3D apartment that runs in the browser: four furnishing layouts, eight styles, the 2027 paint colours and a guided tour.
 
 Live: https://meuape-3d.netlify.app
 
 ## What it does
 
-- **Decors** change the furniture: *Prata* (silver, grey, black, brown), *Alto padrão* (walnut, marble, brass) and *Modulados* (fitted cupboards up to the ceiling; benches, poufs and beds double as storage).
+- **Decors** change the furniture: *Noturno* (black, graphite, brown and dark blue; opens first), *Prata* (silver, grey, black, brown), *Alto padrão* (walnut, marble, brass) and *Modulados* (fitted cupboards up to the ceiling; benches, poufs and beds double as storage).
 - **Styles** and **2027 colours** swap materials over any decor without rebuilding it.
+- **Bedroom 1** is a gaming office in every decor: gaming PC, 27" monitor, laptop stand, TV with a console, and a sofa that unfolds into a 1.21 × 1.90 m bed. With the bed open, the bedroom door does not close.
 - **Guided tour** walks through ten stops along collision-free paths. Dragging or pressing a key pauses it, so the visitor can look around and resume. With reduced motion enabled it cuts between stops.
 - **Free walk** with W A S D, arrow keys or on-screen buttons.
-- The address keeps the choice, for example `#modulados,japandi,aqua-splash`. Add a view (`sala`), `noite`, `medidas` or `tour` to open there.
+- The address keeps the choice, for example `#modulados,japandi,aqua-splash`. Add a view (`sala`), `noite`, `medidas`, `cama` (unfolded sofa bed) or `tour` to open there.
 
 ## Run
 
@@ -35,7 +36,7 @@ Imports only point down the list.
 
 To add a decor, write its builder in `src/entities/decor` and register it in `decors.ts`. The tests check that every tour stop is reachable and that the furniture stays inside the walls. To add a style, append it to `src/entities/look/styles.ts`.
 
-Coverage thresholds (90%) apply to `entities`, `features` and `shared`. The WebGL stage, the skyline canvas, widgets and start-up are checked in a browser instead.
+Coverage thresholds (90%) apply to `entities`, `features` and `shared`. The WebGL stage, the skyline and screen canvases, widgets and start-up are checked in a browser instead.
 
 ## Performance
 

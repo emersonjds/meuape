@@ -64,11 +64,11 @@ export const styles: readonly Style[] = [original, {
     linen: fabric(0xf8f8f6), darkCloth: fabric(0x55636b), accentCloth: fabric(0xd3a94f), rug: carpet(0xf5efe2), rugAlt: carpet(0xb7c2c7), curtain: paint(0xf8f8f6),
   },
 }, {
-  id: 'industrial', label: 'Industrial', note: '9º mais buscado: 1.098 buscas por mês.', swatch: ['#8d8b88', '#1f1f21', '#8a5232'],
+  id: 'industrial', label: 'Industrial', note: '9º mais buscado: 1.098 buscas por mês.', swatch: ['#8d8b88', '#1f1f21', '#5b4334'],
   look: {
-    wall: concrete(0xc4c2be), accentWall: concrete(0x77767a), cabinet: { surface: 'flamed_black_veneer', metres: 1, turned: true }, cabinetAlt: walnut(0xb98360), metal: blackMetal, wood: walnut(0xb98360),
+    wall: concrete(0xc4c2be), accentWall: concrete(0x77767a), cabinet: { surface: 'flamed_black_veneer', metres: 1, turned: true }, cabinetAlt: walnut(0x9c8472), metal: blackMetal, wood: walnut(0x9c8472),
     floorWood: warmFloor(0xb09480), tile: concrete(0x9a9896), stone: concrete(0x8a8886), slab: concrete(0x8a8886), bathTile: concrete(0x88868a), showerTile: { color: 0x5a5a5e, surface: 'Tiles107', metres: 1.6, roughness: 0.8 },
-    sofa: { color: 0xffffff, surface: 'brown_leather', metres: 0.4 }, cloth: fabric(0x5c5b5d), linen: fabric(0xb9b6b1), darkCloth: fabric(0x222224), accentCloth: fabric(0x8a4a28), rug: carpet(0x77736e), rugAlt: carpet(0x6b4a36), curtain: paint(0x6a696b),
+    sofa: { color: 0x9a8f88, surface: 'brown_leather', metres: 0.4 }, cloth: fabric(0x5c5b5d), linen: fabric(0xb9b6b1), darkCloth: fabric(0x222224), accentCloth: fabric(0x5b4334), rug: carpet(0x77736e), rugAlt: carpet(0x4f463f), curtain: paint(0x6a696b),
   },
 }, {
   id: 'tropical', label: 'Tropical', note: '10º mais buscado: 1.018 buscas por mês.', swatch: ['#f3eddc', '#2f6b4a', '#d99a3d'],
