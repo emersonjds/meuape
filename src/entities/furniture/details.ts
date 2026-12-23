@@ -44,7 +44,7 @@ const skirting = () => {
   const height = 0.08, depth = 0.012;
   for (const [x0, x1, z0, z1] of [
     [0, depth, 2.6, 4.6], [2.42 - depth, 2.42, 2.14, 4.6], [2.55, 2.55 + depth, 2.2, 4.6], [4.65 - depth, 4.65, 2.2, 4.6], [3.87, 4.65, 2.2, 2.2 + depth], [2.55, 4.65, 4.6 - depth, 4.6],
-    [4.8, 4.8 + depth, 2.2, 4.1], [7.2 - depth, 7.2, 1.8, 4.1], [4.8, 7.2, 4.1 - depth, 4.1], [2.55, 3.12, 2.1 - depth, 2.1], [3.24, 3.97, 1.2, 1.2 + depth],
+    [4.8, 4.8 + depth, 2.2, 4.1], [7.2 - depth, 7.2, 1.8, 4.1], [4.8, 7.2, 4.1 - depth, 4.1], [2.55, 3.12, 2.1 - depth, 2.1], [3.24, 4.65, 1.2, 1.2 + depth], [3.87, 4.8, 2.1 - depth, 2.1],
   ]) box(low, x0, x1, 0, height, z0, z1, palette.cap);
 };
 
@@ -59,14 +59,14 @@ const kitchen = () => {
   box(low, 0.622, 0.632, 0.5, 0.79, 0.28, 0.46, palette.accentCloth, 0.004);
 };
 
-const bathroom = (x: number, end: number, rail: number) => {
+const bathroom = (x: number, end: number) => {
   const shower = end - 0.8;
   cyl(low, x + 0.22, 0.28, 0.83, 0.96, 0.026, palette.black); cyl(low, x + 0.22, 0.28, 0.96, 0.99, 0.006, palette.metal);
   cyl(low, x + 0.62, 0.1, 0.83, 0.92, 0.03, palette.glass); for (const lean of [-0.012, 0.012]) cyl(low, x + 0.62 + lean, 0.1, 0.85, 1, 0.004, lean > 0 ? palette.accentCloth : palette.white);
   for (let roll = 0; roll < 3; roll++) { const towel = cyl(low, x + 0.27 + roll * 0.14, 0.2, 0.5, 0.8, 0.06, roll % 2 ? palette.cloth : palette.linen); towel.rotation.x = Math.PI / 2; towel.position.set(x + 0.27 + roll * 0.14, 0.395, 0.21); }
   box(low, x + 0.16, x + 0.68, 0.32, 0.335, 0.012, 0.4, palette.wood);
-  box(low, rail, rail + 0.56, 1.19, 1.205, 1.04, 1.055, palette.metal);
-  box(low, rail + 0.03, rail + 0.29, 0.66, 1.21, 1.032, 1.064, palette.linen, 0.008); box(low, rail + 0.33, rail + 0.53, 0.86, 1.21, 1.032, 1.064, palette.accentCloth, 0.008);
+  box(low, x + 0.045, x + 0.06, 1.19, 1.205, 0.48, 1.02, palette.metal);
+  box(low, x + 0.036, x + 0.068, 0.66, 1.21, 0.5, 0.74, palette.linen, 0.008); box(low, x + 0.036, x + 0.068, 0.86, 1.21, 0.79, 0.97, palette.accentCloth, 0.008);
   box(low, shower - 0.62, shower - 0.06, 0, 0.016, 0.62, 1, palette.cloth, 0.006);
   box(low, end - 0.13, end - 0.012, 1.06, 1.075, 0.82, 1.08, palette.metal);
   for (const [z, height, material] of [[0.87, 0.15, palette.black], [0.95, 0.12, palette.linen], [1.03, 0.14, palette.accentCloth]] as const) cyl(low, end - 0.07, z, 1.075, 1.075 + height, 0.026, material);
@@ -75,7 +75,7 @@ const bathroom = (x: number, end: number, rail: number) => {
 // Everyday objects every decor shares.
 export const livedIn = () => {
   skirting(); kitchen();
-  bathroom(2.55, 4.65, 3.3); bathroom(4.8, 7.2, 5.6);
+  bathroom(2.55, 4.65); bathroom(4.8, 7.2);
 };
 
 export const ledLine = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, material: Surface = palette.glow) => { split(x0, x1, y0, y1, z0, z1, material); };

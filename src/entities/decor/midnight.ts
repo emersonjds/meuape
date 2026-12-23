@@ -1,7 +1,7 @@
 import { model } from '../../shared/scene/assets';
 import { CEILING, box, cyl, low, solid, split, up } from '../../shared/scene/primitives';
 import { bookPile, books, candles, ledLine, placeSetting, throwBlanket } from '../furniture/details';
-import { cupboard, doubleBed, fittedKitchen, laundryCupboard, painting, pillow, slats, sofa, television, wallPanels } from '../furniture/furniture';
+import { cupboard, doubleBed, fittedKitchen, laundryCupboard, painting, pillow, slats, slidingWardrobe, sofa, television, wallPanels } from '../furniture/furniture';
 import { buildOffice } from '../furniture/office';
 import { palette } from '../look/palette';
 
@@ -58,7 +58,7 @@ const suite = () => {
   split(7.185, 7.2, 0, CEILING, 1.8, 4.1, palette.accentWall); slats(7.17, 1.8, 4.1, 1.27, CEILING);
   for (let panel = 0; panel < 5; panel++) for (const y of [.3, .78]) box(low, 7.1, 7.185, y, y + .47, 1.84 + panel * .444, 2.278 + panel * .444, palette.cloth, .03);
   ledLine(7.1, 7.16, 1.255, 1.265, 1.82, 4.08);
-  cupboard({ x: [5.62, 7.19], y: [0, CEILING], z: [1.22, 1.77], face: '+z', columns: 3 }); split(6.145, 6.665, .02, 2.48, 1.77, 1.774, palette.mirror); solid(5.6, 7.2, 1.2, 1.78);
+  slidingWardrobe(3, 1);
   box(low, 4.98, 7.1, 0, .014, 1.92, 3.94, palette.rug); box(low, 5.04, 7.05, .012, .017, 1.98, 3.88, palette.rugAlt); box(low, 5.08, 7.02, .014, .019, 2.02, 3.84, palette.rug);
   doubleBed(palette.cabinetAlt); pillow(6.66, .73, 2.72, .34, palette.leather, 0, -.45); pillow(6.64, .71, 3.08, .3, palette.accentCloth, .1, -.45); throwBlanket(5.56, 5.98, .66, 2.14, 3.66, palette.cloth);
   for (const [start, end] of [[1.82, 2.14], [3.66, 3.98]]) {
@@ -68,9 +68,9 @@ const suite = () => {
   }
   bookPile(6.92, .52, 3.84); model('ceramic_vase_02', 6.96, 1.96, { y: .52, scale: .6 });
   solid(5.2, 7.2, 1.8, 4);
-  slats(4.822, 2.24, 3.7, 0, CEILING, 1); television(4.84, 1, 2.44, 3.4, 1.05); cupboard({ x: [4.84, 5.02], y: [.36, .58], z: [2.24, 3.7], face: '+x', columns: 3, front: palette.cabinetAlt }); box(low, 4.84, 5, .35, .36, 2.28, 3.66, palette.glow).castShadow = false;
-  candles(4.92, .58, 2.36); bookPile(4.93, .58, 3.52, 2);
-  solid(4.8, 5.02, 2.24, 3.7);
+  slats(4.872, 2.14, 3.7, 0, CEILING, 1); television(4.89, 1, 2.44, 3.4, 1.05); cupboard({ x: [4.89, 5.05], y: [.36, .58], z: [2.24, 3.7], face: '+x', columns: 3, front: palette.cabinetAlt }); box(low, 4.89, 5.03, .35, .36, 2.28, 3.66, palette.glow).castShadow = false;
+  candles(4.94, .58, 2.36); bookPile(4.97, .58, 3.52, 2);
+  solid(4.8, 5.05, 2.14, 3.7);
 };
 
 export const buildMidnight = () => {

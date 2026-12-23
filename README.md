@@ -9,6 +9,7 @@ Live: https://meuape-3d.netlify.app
 - **Decors** change the furniture: *Noturno* (black, graphite, brown and dark blue; opens first), *Prata* (silver, grey, black, brown), *Alto padrão* (walnut, marble, brass) and *Modulados* (fitted cupboards up to the ceiling; benches, poufs and beds double as storage).
 - **Styles** and **2027 colours** swap materials over any decor without rebuilding it.
 - **Bedroom 1** is an office in every decor: a wall-to-wall bench with two 27" monitors and an upright dock for two laptops, one PC that also drives a 43" TV for controller play, a task chair, a gaming recliner with footrest, bookcases and task lighting.
+- **Sliding doors** in every room, on rails in front of the wall, plus sliding wardrobe leaves. Only the front door swings.
 - **Air conditioning**: indoor units in the living room, office and suite, above the facade openings, with one outdoor unit behind louvres on the terrace.
 - **Guided tour** walks through ten stops along collision-free paths. Dragging or pressing a key pauses it, so the visitor can look around and resume. With reduced motion enabled it cuts between stops.
 - **Free walk** with W A S D, arrow keys or on-screen buttons.

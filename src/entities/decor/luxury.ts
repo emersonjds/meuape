@@ -1,6 +1,6 @@
 import { model } from '../../shared/scene/assets';
 import { CEILING, box, cyl, low, solid, split, up } from '../../shared/scene/primitives';
-import { cupboard, doubleBed, fittedKitchen, laundryCupboard, painting, pillow, television, wallPanels } from '../furniture/furniture';
+import { cupboard, doubleBed, fittedKitchen, laundryCupboard, painting, pillow, slidingWardrobe, television, wallPanels } from '../furniture/furniture';
 import { buildOffice } from '../furniture/office';
 import { palette } from '../look/palette';
 
@@ -46,8 +46,7 @@ export const buildLuxury = () => {
   split(7.185, 7.2, 0, CEILING, 1.8, 4.1, palette.wood);
   for (let panel = 0; panel < 5; panel++) split(7.11, 7.185, .3, 1.24, 1.84 + panel * .444, 2.276 + panel * .444, palette.linen);
   split(7.17, 7.185, 1.25, 1.262, 1.8, 4.1, palette.metal);
-  cupboard({ x: [5.62, 7.19], y: [0, CEILING], z: [1.22, 1.77], face: '+z', columns: 3 });
-  split(6.145, 6.665, .02, 2.48, 1.77, 1.774, palette.mirror); solid(5.6, 7.2, 1.2, 1.78);
+  slidingWardrobe(3, 1);
   box(low, 4.98, 7.1, 0, .016, 1.98, 3.9, palette.rug);
   doubleBed(palette.linen); pillow(6.68, .73, 2.9, .32, palette.accentCloth, 0, -.45);
   for (const [start, end] of [[1.82, 2.14], [3.66, 3.98]]) {
@@ -56,7 +55,7 @@ export const buildLuxury = () => {
     model('modern_ceiling_lamp_01', 6.96, middle, { y: 1.18, scale: .55, parent: up }); cyl(up, 6.96, middle, 1.7, CEILING, .004, palette.metal);
   }
   model('brass_vase_04', 6.96, 3.82, { y: .52 }); solid(5.2, 7.2, 1.8, 4);
-  split(4.8, 4.815, 0, CEILING, 2.2, 3.7, palette.slab); television(4.815, 1, 2.44, 3.4, 1.05); solid(4.8, 4.87, 2.2, 3.7);
+  split(4.85, 4.865, 0, CEILING, 2.14, 3.7, palette.slab); television(4.865, 1, 2.44, 3.4, 1.05); solid(4.8, 4.92, 2.14, 3.7);
 
   buildOffice();
 };

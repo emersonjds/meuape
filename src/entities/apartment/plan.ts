@@ -11,7 +11,7 @@ export const views = {
   cozinha: { label: 'Cozinha', at: [1.62, 1.5, 2.05], look: [0.4, 1.08, 0.55] },
   suite: { label: 'Suíte', at: [4.98, 1.55, 3.9], look: [6.7, 0.9, 2.35] },
   closet: { label: 'Suíte, TV', at: [6.6, 1.5, 3.85], look: [4.9, 0.95, 2.2] },
-  escritorio: { label: 'Escritório', at: [3.36, 1.6, 2.28], look: [3.72, 1.14, 3.9] },
+  escritorio: { label: 'Escritório', at: [3.62, 1.6, 2.3], look: [3.56, 1.1, 3.9] },
   jogo: { label: 'Escritório, TV', at: [4.35, 1.5, 2.75], look: [2.75, 0.95, 3.4] },
   banho: { label: 'Banho', at: [5, 1.62, 0.95], look: [6.35, 0.95, 0.42] },
   terraco: { label: 'Terraço', at: [1.95, 1.55, 4.9], look: [0.6, 0.75, 5.55] },
@@ -35,6 +35,14 @@ export type StopId = (typeof stops)[number]['id'];
 
 // Indoor units hang on the facade wall, over the openings; x is their centre.
 export const airConditioners = [{ room: 'sala', x: 1.25, wall: 4.6 }, { room: 'escritório', x: 3.745, wall: 4.6 }, { room: 'suíte', x: 6, wall: 4.1 }] as const;
+
+// Open position of each leaf: it runs on a rail in front of the wall beside the opening.
+export const slidingDoors = [
+  { room: 'office', leaf: [3.83, 4.6, 2.206, 2.241], opening: 3.12 },
+  { room: 'main bathroom', leaf: [3.2, 3.84, 1.055, 1.09], opening: 2.63 },
+  { room: 'suite bathroom', leaf: [5.47, 6.11, 1.055, 1.09], opening: 4.89 },
+  { room: 'suite', leaf: [4.803, 4.838, 2.06, 3], opening: 1.2 },
+] as const;
 
 export const roomLabels = [
   { title: 'Estar, jantar e cozinha', size: '2,40 × 4,60 m', at: [1.25, 2.1] }, { title: 'Suíte', size: '2,40 × 2,90 m', at: [6, 3] }, { title: 'Escritório', size: '2,10 × 2,40 m', at: [3.6, 3.4] },
