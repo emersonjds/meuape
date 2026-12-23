@@ -1,17 +1,54 @@
-# meuape
+# Meu apê em 3D
 
-Interactive 3D walkthrough of a two-bedroom apartment, modelled to scale from its floor plan and decorated in grey, black, brown and silver. Built with Three.js; furniture and textures are generated in code.
+A walkable 3D apartment that runs in the browser: three furnishing layouts, eight styles, the 2027 paint colours and a guided tour.
+
+Live: https://meuape-3d.netlify.app
+
+## What it does
+
+- **Decors** change the furniture: *Prata* (silver, grey, black, brown), *Alto padrão* (walnut, marble, brass) and *Modulados* (fitted cupboards up to the ceiling; benches, poufs and beds double as storage).
+- **Styles** and **2027 colours** swap materials over any decor without rebuilding it.
+- **Guided tour** walks through ten stops along collision-free paths. Dragging or pressing a key pauses it, so the visitor can look around and resume. With reduced motion enabled it cuts between stops.
+- **Free walk** with W A S D, arrow keys or on-screen buttons.
+- The address keeps the choice, for example `#modulados,japandi,aqua-splash`. Add a view (`sala`), `noite`, `medidas` or `tour` to open there.
 
 ## Run
 
-    pnpm install
-    pnpm dev      # http://localhost:8000
-    pnpm build    # static site in dist/
+```bash
+pnpm install
+pnpm dev
+pnpm test
+pnpm build
+```
 
-## Controls
+## Structure
 
-- Overview: drag to rotate, scroll to zoom, toggle room measurements.
-- Inside: drag to look around, walk with WASD or the arrow keys (on-screen pad on touch devices).
-- Night: turns the sun off and the lamps on.
+Imports only point down the list.
 
-The 2.50 m ceiling height and the city view are assumptions. Check measurements on site before ordering furniture.
+| Layer | Holds |
+| --- | --- |
+| `src/app` | start-up and styles |
+| `src/widgets` | viewer, decor panel, tour bar |
+| `src/features` | tour, walk, look selection |
+| `src/entities` | apartment shell, furniture, decors, looks |
+| `src/shared` | scene primitives, asset loading, path finding |
+
+To add a decor, write its builder in `src/entities/decor` and register it in `decors.ts`. The tests check that every tour stop is reachable and that the furniture stays inside the walls. To add a style, append it to `src/entities/look/styles.ts`.
+
+Coverage thresholds (90%) apply to `entities`, `features` and `shared`. The WebGL stage, the skyline canvas, widgets and start-up are checked in a browser instead.
+
+## Performance
+
+- Static furniture is merged into one mesh per material.
+- Frames render only while something moves; shadows render only when the scene changes.
+- The pixel ratio drops while frames are slow and returns to full sharpness at rest.
+- Models use meshopt compression and WebP textures, and download only for the decor in use.
+- Hashed assets are cached as immutable.
+
+## Sources
+
+- Models and textures: [Poly Haven](https://polyhaven.com) and [ambientCG](https://ambientcg.com), CC0.
+- Style ranking: average monthly Google Brazil searches for living rooms, October 2025 to August 2026, study by Inflow published by [AL1](https://al1.com.br). It measures searches, not purchases.
+- 2027 colours: Pantone Aqua Splash 14-4812, Suvinil Sol da Meia-Noite and Coral Pedra Natural. Screen tones are approximations; check a physical sample.
+
+Measurements come from a floor plan and are illustrative. The skyline is not a real view.

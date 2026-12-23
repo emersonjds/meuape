@@ -1,16 +1,23 @@
 {
   "name": "meuape",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/main.js src/index.html --bundle --minify --format=iife --loader:.html=copy --outdir=dist",
-    "dev": "esbuild src/main.js src/index.html --bundle --format=iife --loader:.html=copy --outdir=dist --servedir=dist --watch"
+    "build": "tsc && vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "test": "vitest run --coverage"
   },
   "dependencies": {
     "three": "0.187.0"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "@types/three": "~0.187.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
   }
 }
