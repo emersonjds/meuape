@@ -63,6 +63,7 @@ const start = () => {
     return button;
   };
   const night = toggle('night', viewer.setNight), measures = toggle('measures', viewer.setMeasures);
+  const bed = toggle('sofa-bed', (open) => { bed.textContent = open ? 'Fechar sofá-cama' : 'Abrir sofá-cama'; viewer.setSofaBed(open); });
   const panel = byId('panel', HTMLFormElement), decorate = toggle('decorate', (open) => { panel.hidden = !open; });
   byId('close-panel', HTMLButtonElement).onclick = () => { decorate.click(); decorate.focus(); };
   mountDecorPanel(panel, choice, (next) => { history.replaceState(null, '', choiceHash(next)); void show(next); });
@@ -85,6 +86,7 @@ const start = () => {
 
   go(viewIds.find((id) => flags.includes(id)) ?? 'maquete');
   if (flags.includes('noite')) night.click();
+  if (flags.includes('cama')) bed.click();
   if (flags.includes('medidas')) measures.click();
   if (flags.includes('decorar')) decorate.click();
   void show(choice).then(() => { if (flags.includes('tour')) startTour(); });
