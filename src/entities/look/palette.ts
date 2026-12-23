@@ -24,7 +24,7 @@ const base = {
   rug: { color: 0x6b6b70, surface: 'Carpet016', metres: 0.8 }, rugAlt: { color: 0x57504a, surface: 'Carpet016', metres: 0.8 },
   curtain: { color: 0x85868a, roughness: 0.95 }, white: { color: 0xeeeeec, roughness: 0.22 },
   glass: { color: 0xcfdadf, roughness: 0.04, metalness: 0.3 }, screen: { color: 0x08090b, roughness: 0.16, metalness: 0.2 },
-  glow: { color: 0xfff1dc, roughness: 1 }, neon: { color: 0x5b8cff, roughness: 1 },
+  glow: { color: 0xfff1dc, roughness: 1 },
 } satisfies Record<string, Finish>;
 
 export type Role = keyof typeof base;
@@ -35,7 +35,6 @@ export const palette = Object.fromEntries(roles.map((role) => [role, new THREE.M
 palette.curtain.side = THREE.DoubleSide;
 Object.assign(palette.glass, { transparent: true, opacity: 0.16, depthWrite: false });
 palette.glow.emissive.set(0xffc98a);
-palette.neon.emissive.set(0x3f74ff);
 
 export const mergeLooks = (...looks: Look[]): Record<Role, Finish> => Object.assign({}, base, ...looks);
 

@@ -21,7 +21,7 @@ vi.mock('../src/entities/furniture/screens', async () => {
   return { screens: () => ({ racing: material, editor: material, desktop: material }) };
 });
 
-import { stops, views } from '../src/entities/apartment/plan';
+import { airConditioners, stops, views } from '../src/entities/apartment/plan';
 import { buildShell } from '../src/entities/apartment/shell';
 import { createLights } from '../src/entities/apartment/lights';
 import { buildDecor, decorIds } from '../src/entities/decor/decors';
@@ -54,8 +54,15 @@ describe.each(decorIds)('%s', (id) => {
     expect(meshes.length).toBeLessThan(55);
   });
 
-  it('keeps the office floor clear opposite the TV', () => {
-    for (const x of [4, 4.3]) for (const z of [2.8, 3.3, 3.8]) expect(blocked(x, z)).toBe(false);
+  it('leaves room to reach both office chairs and to swing the door', () => {
+    for (const target of [[3.4, 2.5], [3.5, 3.5]] as const) expect(findPath(blocked, stops[0].at, target)).not.toBeNull();
+  });
+
+  it.each(airConditioners)('keeps the air conditioner of the $room free of furniture', ({ x, wall }) => {
+    for (const group of [layer.low, layer.up, shell.layer.up]) group.updateMatrixWorld(true);
+    const airflow = new THREE.Raycaster(new THREE.Vector3(x, 2.3, wall - 1.4), new THREE.Vector3(0, 0, 1), 0, 1.4);
+    expect(airflow.intersectObjects([layer.low, layer.up])).toEqual([]);
+    expect(airflow.intersectObject(shell.layer.up).length).toBeGreaterThan(0);
   });
 
   it('counts the models that failed to download', async () => {
