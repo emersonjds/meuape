@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { model } from '../../shared/scene/assets';
 import { CEILING, add, box, cyl, low, solid, split, up } from '../../shared/scene/primitives';
 import { chair, doubleBed, kitchenFixtures, legs, pendant, pillow, slats, sofa, television } from '../furniture/furniture';
-import { buildGamingOffice } from '../furniture/gaming-office';
+import { buildOffice } from '../furniture/office';
 import { palette } from '../look/palette';
 
 export const buildSilver = () => {
@@ -49,7 +49,7 @@ export const buildSilver = () => {
 
   // terrace
   cyl(low, .82, 5.25, .7, .72, .27, palette.metal); cyl(low, .82, 5.25, .02, .7, .02, palette.metal); cyl(low, .82, 5.25, -.01, .02, .18, palette.metal);
-  chair(.32, 5.25, 0); model('potted_plant_01', 2.22, 5.28, { scale: .9 }); cyl(low, .82, 5.25, .72, .8, .04, palette.leather);
+  chair(.32, 5.25, 0); model('potted_plant_01', 2.33, 5.28, { y: .68, scale: .7 }); cyl(low, .82, 5.25, .72, .8, .04, palette.leather);
   solid(.1, 1.09, 4.95, 5.6); solid(2.1, 2.5, 5.1, 5.6);
 
   // hall
@@ -69,5 +69,5 @@ export const buildSilver = () => {
   slats(4.822, 2.4, 3.45, .3, 1.9, 1); box(up, 4.84, 4.87, 1.25, 1.62, 2.44, 3.4, palette.blackGloss); box(low, 4.84, 4.87, 1.07, 1.25, 2.44, 3.4, palette.blackGloss);
   solid(4.8, 4.87, 2.4, 3.45);
 
-  buildGamingOffice();
+  buildOffice();
 };

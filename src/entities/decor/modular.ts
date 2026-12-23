@@ -1,7 +1,7 @@
 import { model } from '../../shared/scene/assets';
 import { CEILING, box, low, solid, split, up } from '../../shared/scene/primitives';
 import { chair, cupboard, doubleBed, fittedKitchen, laundryCupboard, legs, niche, pendant, pillow, slats, sofa, television } from '../furniture/furniture';
-import { buildGamingOffice } from '../furniture/gaming-office';
+import { buildOffice } from '../furniture/office';
 import { palette } from '../look/palette';
 
 export const buildModular = () => {
@@ -33,7 +33,7 @@ export const buildModular = () => {
 
   // terrace: chest bench with a small garden
   cupboard({ x: [.02, 1.3], y: [0, .42], z: [5.2, 5.6], face: '-z', columns: 3 }); box(low, .02, 1.3, .42, .47, 5.2, 5.6, palette.cloth, .02);
-  slats(.03, 4.76, 5.6, 0, 1.9, 1); model('potted_plant_02', 2.24, 5.28, { scale: .85 }); model('potted_plant_04', 1.16, 5.4, { y: .47 });
+  slats(.03, 4.76, 5.6, 0, 1.9, 1); model('potted_plant_02', 2.33, 5.28, { y: .68, scale: .7 }); model('potted_plant_04', 1.16, 5.4, { y: .47 });
   solid(0, 1.32, 5.18, 5.6); solid(1.95, 2.5, 5, 5.6);
 
   // hall: shallow tilt-out shoe cupboard
@@ -50,5 +50,5 @@ export const buildModular = () => {
   solid(5.2, 7.2, 1.8, 4);
   slats(4.822, 2.24, 3.7, .3, 2.1, 1); television(4.84, 1, 2.44, 3.4, 1.05); cupboard({ x: [4.8, 5], y: [.42, .62], z: [2.24, 3.7], face: '+x', columns: 3 }); solid(4.8, 5, 2.24, 3.7);
 
-  buildGamingOffice();
+  buildOffice();
 };

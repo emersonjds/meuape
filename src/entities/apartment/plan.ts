@@ -11,7 +11,8 @@ export const views = {
   cozinha: { label: 'Cozinha', at: [1.62, 1.5, 2.05], look: [0.4, 1.08, 0.55] },
   suite: { label: 'Suíte', at: [4.98, 1.55, 3.9], look: [6.7, 0.9, 2.35] },
   closet: { label: 'Suíte, TV', at: [6.6, 1.5, 3.85], look: [4.9, 0.95, 2.2] },
-  escritorio: { label: 'Escritório', at: [4.4, 1.6, 2.6], look: [3.1, 0.9, 3.75] },
+  escritorio: { label: 'Escritório', at: [3.36, 1.6, 2.28], look: [3.72, 1.14, 3.9] },
+  jogo: { label: 'Escritório, TV', at: [4.35, 1.5, 2.75], look: [2.75, 0.95, 3.4] },
   banho: { label: 'Banho', at: [5, 1.62, 0.95], look: [6.35, 0.95, 0.42] },
   terraco: { label: 'Terraço', at: [1.95, 1.55, 4.9], look: [0.6, 0.75, 5.55] },
 } as const satisfies Record<string, View>;
@@ -24,13 +25,16 @@ export const stops = [
   { id: 'sala', label: 'Estar', at: [1.05, 2.95], look: [1.9, 0.9, 4.2] },
   { id: 'terraco', label: 'Terraço', at: [1.62, 5], look: [0.5, 0.7, 5.35] },
   { id: 'circulacao', label: 'Circulação', at: [2.8, 1.72], look: [4.2, 1.2, 1.6] },
-  { id: 'escritorio', label: 'Escritório', at: [3.6, 2.5], look: [3.05, 0.95, 4] },
+  { id: 'escritorio', label: 'Escritório', at: [3.6, 2.5], look: [3.5, 0.95, 4] },
   { id: 'banho-social', label: 'Banho social', at: [2.95, 0.85], look: [4.2, 0.95, 0.4] },
   { id: 'suite', label: 'Suíte', at: [5.05, 2.05], look: [6.9, 0.95, 3.1] },
   { id: 'banho-suite', label: 'Banho da suíte', at: [5.2, 0.85], look: [6.5, 0.95, 0.4] },
 ] as const satisfies readonly { id: string; label: string; at: Point; look: Vector }[];
 export type Stop = { id: StopId; label: string; at: Point; look: Vector };
 export type StopId = (typeof stops)[number]['id'];
+
+// Indoor units hang on the facade wall, over the openings; x is their centre.
+export const airConditioners = [{ room: 'sala', x: 1.25, wall: 4.6 }, { room: 'escritório', x: 3.745, wall: 4.6 }, { room: 'suíte', x: 6, wall: 4.1 }] as const;
 
 export const roomLabels = [
   { title: 'Estar, jantar e cozinha', size: '2,40 × 4,60 m', at: [1.25, 2.1] }, { title: 'Suíte', size: '2,40 × 2,90 m', at: [6, 3] }, { title: 'Escritório', size: '2,10 × 2,40 m', at: [3.6, 3.4] },

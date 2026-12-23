@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { CEILING, CUT, add, box, createLayer, cyl, low, solid, split, up, useLayer, type Surface } from '../../shared/scene/primitives';
 import { palette } from '../look/palette';
+import { airConditioners } from './plan';
 
 type Opening = readonly [start: number, end: number, sill: number, head: number];
 
@@ -68,6 +69,17 @@ export const buildShell = () => {
   curtain(.08, .5, 4.53); curtain(2, 2.36, 4.53); rail(.05, 2.38, 4.53);
   curtain(4.85, 5.38, 4.03); curtain(6.62, 7.15, 4.03); rail(4.84, 7.17, 4.03);
   curtain(2.6, 3.12, 4.53, .8); curtain(4.34, 4.62, 4.53, .8); rail(2.58, 4.63, 4.53);
+
+  // air conditioning: three indoor units, one louvred outdoor unit on the terrace
+  for (const { x, wall: back } of airConditioners) {
+    box(up, x - .4, x + .4, 2.18, 2.46, back - .21, back - .002, palette.white, .03);
+    box(up, x - .37, x + .37, 2.176, 2.2, back - .19, back - .06, palette.black, .008); box(up, x - .36, x + .36, 2.166, 2.172, back - .2, back - .1, palette.white);
+    box(up, x - .38, x + .38, 2.25, 2.253, back - .212, back - .2, palette.cloth);
+  }
+  box(low, 2.16, 2.54, .06, .6, 4.82, 5.56, palette.cloth, .02); box(low, 2.1, 2.56, .64, .68, 4.77, 5.61, palette.wood);
+  for (let louver = 0; louver < 9; louver++) for (const x of [2.1, 2.54]) box(low, x, x + .02, .05 + louver * .066, .09 + louver * .066, 4.78, 5.6, palette.wood);
+  for (const z of [4.77, 5.58]) box(low, 2.1, 2.56, 0, .64, z, z + .03, palette.wood);
+  solid(2.08, 2.58, 4.74, 5.64);
 
   // bathrooms
   const bath = (x: number, x1: number) => {
