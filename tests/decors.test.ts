@@ -21,7 +21,7 @@ vi.mock('../src/entities/furniture/screens', async () => {
   return { screens: () => ({ racing: material, editor: material, desktop: material }) };
 });
 
-import { airConditioners, stops, views } from '../src/entities/apartment/plan';
+import { airConditioners, slidingDoors, stops, views } from '../src/entities/apartment/plan';
 import { buildShell } from '../src/entities/apartment/shell';
 import { createLights } from '../src/entities/apartment/lights';
 import { buildDecor, decorIds } from '../src/entities/decor/decors';
@@ -54,8 +54,18 @@ describe.each(decorIds)('%s', (id) => {
     expect(meshes.length).toBeLessThan(55);
   });
 
-  it('leaves room to reach both office chairs and to swing the door', () => {
+  it('leaves room to reach both office chairs', () => {
     for (const target of [[3.4, 2.5], [3.5, 3.5]] as const) expect(findPath(blocked, stops[0].at, target)).not.toBeNull();
+  });
+
+  it.each(slidingDoors)('slides the $room door along the wall without touching furniture', ({ leaf: [x0, x1, z0, z1] }) => {
+    layer.low.updateMatrixWorld(true); layer.up.updateMatrixWorld(true);
+    const alongX = x1 - x0 > z1 - z0, travel = alongX ? x1 - x0 : z1 - z0;
+    for (const height of [0.3, 1, 1.6, 2]) {
+      const start = alongX ? new THREE.Vector3(x0, height, (z0 + z1) / 2) : new THREE.Vector3((x0 + x1) / 2, height, z0);
+      const path = new THREE.Raycaster(start, new THREE.Vector3(alongX ? 1 : 0, 0, alongX ? 0 : 1), 0, travel);
+      expect(path.intersectObjects([layer.low, layer.up])).toEqual([]);
+    }
   });
 
   it.each(airConditioners)('keeps the air conditioner of the $room free of furniture', ({ x, wall }) => {

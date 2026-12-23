@@ -92,6 +92,19 @@ export const cupboard = ({ x, y, z, face, columns = 1, rows = 1, front = palette
   store((x1 - x0) * (y[1] - y[0]) * (z1 - z0));
 };
 
+// Suite wardrobe: leaves on two tracks, one of them mirrored.
+export const slidingWardrobe = (leaves: number, mirrored: number) => {
+  const [start, end] = [5.62, 7.19], width = (end - start) / leaves;
+  cupboard({ x: [start, end], y: [0, CEILING], z: [1.22, 1.72], face: '+z' });
+  for (let leaf = 0; leaf < leaves; leaf++) {
+    const x0 = Math.max(start, start + leaf * width - .02), x1 = Math.min(end, start + (leaf + 1) * width + .02), back = leaf % 2 ? 1.748 : 1.722;
+    split(x0, x1, .03, CEILING - .03, back, back + .022, leaf === mirrored ? palette.mirror : palette.cabinet);
+    for (const x of [x0, x1 - .012]) split(x, x + .012, .03, CEILING - .03, back + .022, back + .025, palette.black);
+  }
+  for (const y of [0, CEILING - .03]) split(start, end, y, y + .03, 1.72, 1.772, palette.black);
+  solid(5.6, 7.2, 1.2, 1.78);
+};
+
 // Open shelving with a lit back edge.
 export const niche = ({ x, y, z, face, shelves }: Volume & { shelves: number }) => {
   const [x0, x1] = x, [z0, z1] = z, alongZ = face.endsWith('x'), board = .02;

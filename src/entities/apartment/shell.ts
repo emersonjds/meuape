@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { CEILING, CUT, add, box, createLayer, cyl, low, solid, split, up, useLayer, type Surface } from '../../shared/scene/primitives';
 import { palette } from '../look/palette';
-import { airConditioners } from './plan';
+import { airConditioners, slidingDoors } from './plan';
 
 type Opening = readonly [start: number, end: number, sill: number, head: number];
 
@@ -32,7 +32,7 @@ export const buildShell = () => {
   wall(2.55, 4.65, 1.1, 1.2, [[2.63, 3.24, 0, 2.1]]); wall(4.65, 4.8, 0, 1.2); wall(4.8, 7.2, 1.1, 1.2, [[4.89, 5.51, 0, 2.1]]);
   wall(3.97, 4.65, 0, .28); wall(6.52, 7.2, 0, .28);
   wall(2.55, 4.8, 2.1, 2.2, [[3.12, 3.87, 0, 2.1]]);
-  wall(3.97, 4.05, 1.2, 2.1, [[1.28, 2.02, 0, 2.1]]);
+  wall(4.7, 4.8, 1.2, 2.1, [[1.2, 2.1, 0, 2.1]]);
   wall(2.55, 4.65, 4.6, 4.74, [[3.17, 4.32, 1, 2.15]]);
   wall(4.65, 4.8, 2.2, 4.74);
   wall(4.8, 7.34, 4.1, 4.24, [[5.41, 6.59, 1, 2.15]]);
@@ -46,9 +46,11 @@ export const buildShell = () => {
 
   // doors, windows, terrace guard
   split(.73, 1.57, 0, 2.1, -.1, -.05, palette.wood); box(low, 1.44, 1.47, .98, 1.12, -.05, 0, palette.metal);
-  const doorLeaf = (x: number, z0: number, z1: number) => { split(x, x + .035, 0, 2.08, z0, z1, palette.wood); };
-  doorLeaf(2.64, .5, 1.1); doorLeaf(4.9, .5, 1.1); doorLeaf(3.13, 2.2, 2.92);
-  split(4.05, 4.78, 0, 2.08, 1.24, 1.275, palette.wood);
+  for (const { leaf: [x0, x1, z0, z1], opening } of slidingDoors) {
+    split(x0, x1, .01, 2.1, z0, z1, palette.wood);
+    if (x1 - x0 > z1 - z0) { box(up, opening, x1, 2.1, 2.135, z0 - .004, z1 + .004, palette.black); box(low, x0 + .03, x0 + .05, .9, 1.2, z0 - .012, z1 + .012, palette.black); }
+    else { box(up, x0 - .003, x1 + .004, 2.1, 2.135, opening, z1, palette.black); box(low, x0 - .012, x1 + .012, .9, 1.2, z0 + .02, z0 + .04, palette.black); }
+  }
   const windowX = (x0: number, x1: number, y0: number, y1: number, z: number) => {
     const frame = .04, mid = (x0 + x1) / 2;
     for (const [a, b, c, d] of [[x0, x1, y0, y0 + frame], [x0, x1, y1 - frame, y1], [x0, x0 + frame, y0, y1], [x1 - frame, x1, y0, y1], [mid - frame / 2, mid + frame / 2, y0, y1]]) box(up, a, b, c, d, z - .03, z + .03, palette.black);
