@@ -1,18 +1,8 @@
 import { model } from '../../shared/scene/assets';
 import { CEILING, box, cyl, low, solid, split, up } from '../../shared/scene/primitives';
-import { cupboard, doubleBed, fittedKitchen, laundryCupboard, legs, niche, painting, pillow, television } from '../furniture/furniture';
+import { cupboard, doubleBed, fittedKitchen, laundryCupboard, painting, pillow, television, wallPanels } from '../furniture/furniture';
+import { buildGamingOffice } from '../furniture/gaming-office';
 import { palette } from '../look/palette';
-
-const wallPanels = (x: number, z0: number, z1: number, count: number) => {
-  const width = (z1 - z0) / count, line = .018;
-  for (let panel = 0; panel < count; panel++) {
-    const start = z0 + panel * width + .07, end = z0 + (panel + 1) * width - .07;
-    for (const [y0, y1] of [[.14, .9], [1.02, 2.34]] as const) {
-      for (const y of [y0, y1 - line]) split(x, x + .014, y, y + line, start, end, palette.accentWall);
-      for (const z of [start, end - line]) split(x, x + .014, y0, y1, z, z + line, palette.accentWall);
-    }
-  }
-};
 
 export const buildLuxury = () => {
   fittedKitchen({ hiddenFridge: true, upper: palette.cabinet });
@@ -68,16 +58,5 @@ export const buildLuxury = () => {
   model('brass_vase_04', 6.96, 3.82, { y: .52 }); solid(5.2, 7.2, 1.8, 4);
   split(4.8, 4.815, 0, CEILING, 2.2, 3.7, palette.slab); television(4.815, 1, 2.44, 3.4, 1.05); solid(4.8, 4.87, 2.2, 3.7);
 
-  // library and office
-  split(2.55, 2.562, 0, CEILING, 2.2, 4.6, palette.accentWall); wallPanels(2.562, 2.9, 4.56, 2);
-  box(low, 2.57, 3.12, .72, .75, 2.98, 4.44, palette.wood); cupboard({ x: [2.57, 3.06], y: [.12, .72], z: [4, 4.42], face: '+x', rows: 3 }); legs(2.6, 3.08, .72, 3, 3.98, palette.metal);
-  model('dining_chair_02', 3.2, 3.42, { angle: -Math.PI / 2 }); model('desk_lamp_arm_01', 2.76, 4.18, { y: .75, scale: .6, angle: Math.PI / 2, tint: 0x1a1a1c });
-  box(low, 2.72, 2.96, .75, .765, 3.28, 3.6, palette.metal, .005); box(low, 2.7, 2.715, .76, .98, 3.28, 3.6, palette.screen);
-  solid(2.55, 3.46, 2.98, 4.6);
-  niche({ x: [4.33, 4.65], y: [.7, CEILING], z: [2.7, 4.56], face: '-x', shelves: 4 }); cupboard({ x: [4.33, 4.65], y: [0, .7], z: [2.7, 4.56], face: '-x', columns: 4 });
-  for (const [y, z, scale] of [[1.17, 3.1, 1], [1.62, 3.9, 1], [2.07, 3.2, .9]]) model('book_encyclopedia_set_01', 4.49, z, { y, angle: -Math.PI / 2, scale, parent: y > 1.2 ? up : low });
-  model('marble_bust_01', 4.49, 4.2, { y: 1.17, scale: .78, angle: -Math.PI / 2, parent: up }); model('horse_head', 4.49, 3.1, { y: 1.62, angle: -Math.PI / 2, parent: up }); model('brass_vase_01', 4.49, 4.1, { y: 2.07, scale: .55, parent: up }); model('wooden_bowl_01', 4.49, 3.3, { y: .72, scale: .9 });
-  solid(4.3, 4.65, 2.66, 4.6);
-  model('mid_century_lounge_chair', 3.86, 4.02, { angle: Math.PI + .5, scale: .8 }); solid(3.5, 4.3, 3.6, 4.6);
-  cyl(low, 3.8, 3.7, 0, .012, .62, palette.rug);
+  buildGamingOffice();
 };
