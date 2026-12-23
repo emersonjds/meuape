@@ -54,16 +54,8 @@ describe.each(decorIds)('%s', (id) => {
     expect(meshes.length).toBeLessThan(55);
   });
 
-  it('unfolds the office sofa into a bed for one adult or a couple, without closing off the room', () => {
-    const { sofaBed } = layer;
-    if (!sofaBed) throw new Error('The office has no sofa bed');
-    const [x0, x1, z0, z1] = sofaBed.footprint;
-    expect(z1 - z0).toBeGreaterThanOrEqual(1.88);
-    expect(x1 - x0).toBeGreaterThanOrEqual(1.18);
-    expect([sofaBed.closed.visible, sofaBed.open.visible]).toEqual([true, false]);
-    const blockedByBed = blockedBy([...shell.layer.solids, ...layer.solids, sofaBed.footprint]);
-    const office = stops.find((stop) => stop.id === 'escritorio');
-    expect(office && findPath(blockedByBed, stops[0].at, office.at)).toBeTruthy();
+  it('keeps the office floor clear opposite the TV', () => {
+    for (const x of [4, 4.3]) for (const z of [2.8, 3.3, 3.8]) expect(blocked(x, z)).toBe(false);
   });
 
   it('counts the models that failed to download', async () => {

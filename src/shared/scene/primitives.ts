@@ -8,8 +8,7 @@ export const CUT = 1.25;
 export type Surface = THREE.Material | THREE.Material[];
 export type Range = readonly [number, number];
 export type Solid = readonly [x0: number, x1: number, z0: number, z1: number];
-export type SofaBed = { closed: THREE.Group; open: THREE.Group; footprint: Solid };
-export type Layer = { low: THREE.Group; up: THREE.Group; solids: Solid[]; storage: number; sofaBed?: SofaBed };
+export type Layer = { low: THREE.Group; up: THREE.Group; solids: Solid[]; storage: number };
 
 export let low = new THREE.Group();
 export let up = new THREE.Group();
@@ -58,4 +57,3 @@ export const split = (x0: number, x1: number, y0: number, y1: number, z0: number
 
 export const solid = (x0: number, x1: number, z0: number, z1: number) => { active.solids.push([x0, x1, z0, z1]); };
 export const store = (cubicMetres: number) => { active.storage += cubicMetres; };
-export const foldAway = (sofaBed: SofaBed) => { active.sofaBed = sofaBed; };

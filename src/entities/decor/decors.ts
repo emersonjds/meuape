@@ -28,12 +28,12 @@ export const decors: Record<DecorId, Decor> = {
     },
     tips: {
       entrada: 'Geladeira e lavanderia ficam atrás da marcenaria preta.', jantar: 'Mesa encostada na parede deixa a passagem livre.', sala: 'Sofá azul-escuro, mesas de apoio e estante iluminada.', circulacao: 'Sapateira rasa com espelho iluminado.',
-      escritorio: 'Mesa gamer com MacBook e monitor, TV com videogame e sofá que vira cama.', suite: 'Cabeceira estofada, ripado e guarda-roupa até o teto.',
+      escritorio: 'Mesa gamer com MacBook e monitor, TV com videogame e piso livre.', suite: 'Cabeceira estofada, ripado e guarda-roupa até o teto.',
     },
   },
   prata: {
     label: 'Prata', note: 'Cinza, preto e marrom com móveis prateados.', build: buildSilver, look: {},
-    tips: { entrada: 'Cozinha à esquerda, estar ao fundo.', escritorio: 'Mesa gamer com MacBook e monitor, TV com videogame e sofá que vira cama.' },
+    tips: { entrada: 'Cozinha à esquerda, estar ao fundo.', escritorio: 'Mesa gamer com MacBook e monitor, TV com videogame e piso livre.' },
   },
   'alto-padrao': {
     label: 'Alto padrão', note: 'Nogueira, mármore, latão e sofá Chesterfield.', build: buildLuxury,
@@ -44,7 +44,7 @@ export const decors: Record<DecorId, Decor> = {
       sofa: { color: 0xffffff, surface: 'curly_teddy_natural', metres: 0.33 }, linen: { color: 0xf4ebe0, surface: 'curly_teddy_natural', metres: 0.33 }, cloth: cloth(0x8d7a69), accentCloth: cloth(0x6b4630), darkCloth: cloth(0x2c2521),
       rug: { color: 0xf2e6d4, surface: 'Carpet016', metres: 0.8 }, curtain: { color: 0xe9e0d3, roughness: 0.95 },
     },
-    tips: { cozinha: 'Geladeira e lavanderia escondidas atrás da marcenaria.', sala: 'Mesas de apoio pequenas mantêm a passagem livre.', suite: 'Guarda-roupa até o teto, com espelho na porta central.', escritorio: 'Mesa gamer com MacBook e monitor, TV com videogame e sofá que vira cama.' },
+    tips: { cozinha: 'Geladeira e lavanderia escondidas atrás da marcenaria.', sala: 'Mesas de apoio pequenas mantêm a passagem livre.', suite: 'Guarda-roupa até o teto, com espelho na porta central.', escritorio: 'Mesa gamer com MacBook e monitor, TV com videogame e piso livre.' },
   },
   modulados: {
     label: 'Modulados', note: 'Marcenaria até o teto: todo móvel guarda algo.', build: buildModular,
@@ -56,7 +56,7 @@ export const decors: Record<DecorId, Decor> = {
     },
     tips: {
       entrada: 'Armário fechado esconde tanque e lava-roupa.', cozinha: 'Armários até o teto, inclusive sobre a geladeira.', jantar: 'O banco da mesa é um baú e libera a passagem.', sala: 'Pufes com baú servem de mesa de centro e de assento extra.',
-      terraco: 'Banco-baú guarda ferramentas e almofadas.', circulacao: 'Sapateira de 18 cm de profundidade, com espelho.', escritorio: 'Mesa gamer com MacBook e monitor, TV com videogame e sofá que vira cama.', suite: 'Ponte sobre a cama, gavetas embaixo e guarda-roupa até o teto.',
+      terraco: 'Banco-baú guarda ferramentas e almofadas.', circulacao: 'Sapateira de 18 cm de profundidade, com espelho.', escritorio: 'Mesa gamer com MacBook e monitor, TV com videogame e piso livre.', suite: 'Ponte sobre a cama, gavetas embaixo e guarda-roupa até o teto.',
     },
   },
 };
