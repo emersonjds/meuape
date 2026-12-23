@@ -1,4 +1,3 @@
-import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { model } from '../../shared/scene/assets';
 import { CUT, add, box, cyl, low, split, up, type Range, type Surface } from '../../shared/scene/primitives';
@@ -77,14 +76,6 @@ const bathroom = (x: number, end: number, rail: number) => {
 export const livedIn = () => {
   skirting(); kitchen();
   bathroom(2.55, 4.65, 3.3); bathroom(4.8, 7.2, 5.6);
-};
-
-export const hexagons = (x: number, y: number, z: number) => {
-  const radius = 0.12, step = radius * Math.sqrt(3);
-  for (const [column, row, lit] of [[0, 0, 1], [1, 0, 0], [2, 0, 1], [0.5, 1, 0], [1.5, 1, 1], [2.5, 1, 0]]) {
-    const plate = add(up, new THREE.CylinderGeometry(radius * 0.95, radius * 0.95, 0.018, 6), lit ? palette.neon : palette.cabinetAlt, x, y + row * radius * 1.5, z + column * step);
-    plate.rotation.z = Math.PI / 2; plate.castShadow = false;
-  }
 };
 
 export const ledLine = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, material: Surface = palette.glow) => { split(x0, x1, y0, y1, z0, z1, material); };
