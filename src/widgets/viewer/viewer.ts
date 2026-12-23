@@ -27,7 +27,7 @@ export const createViewer = (container: HTMLElement, labelContainer: HTMLElement
   Object.assign(orbit, { enableDamping: true, maxPolarAngle: 1.45, minDistance: 3, maxDistance: 38 });
 
   const fullRatio = Math.min(devicePixelRatio, 2), adaptive = createAdaptiveRatio(fullRatio), moves = new Set<Move>();
-  let pose: Pose = { x: 1.15, z: 0.35, yaw: 0, pitch: 0 }, inside = false, night = false, measures = false, bedOpen = false;
+  let pose: Pose = { x: 1.15, z: 0.35, yaw: 0, pitch: 0 }, inside = false, night = false, measures = false;
   let furniture: Layer | null = null, blocked: Blocked = blockedBy(shell.layer.solids), tour: Tour | null = null;
   let width = 1, height = 1, pending = 0, scheduled = false, last = 0, drag: [number, number] | null = null;
 
@@ -55,9 +55,7 @@ export const createViewer = (container: HTMLElement, labelContainer: HTMLElement
       node.style.transform = `translate(-50%,-50%) translate(${(projected.x + 1) / 2 * width}px,${(1 - projected.y) / 2 * height}px)`;
     }
   };
-  const inOffice = () => inside && pose.x > 2.55 && pose.x < 4.65 && pose.z > 2.2 && pose.z < 4.6;
   const draw = () => {
-    document.body.classList.toggle('office', inOffice());
     eye.position.set(pose.x, EYE_HEIGHT, pose.z);
     eye.rotation.set(pose.pitch, pose.yaw, 0);
     renderer.render(scene, inside ? eye : model);
@@ -89,12 +87,6 @@ export const createViewer = (container: HTMLElement, labelContainer: HTMLElement
     draw();
   };
 
-  const placeSofaBed = () => {
-    if (!furniture) return;
-    const { sofaBed, solids } = furniture, obstacles = [...shell.layer.solids, ...solids];
-    if (sofaBed) { sofaBed.closed.visible = !bedOpen; sofaBed.open.visible = bedOpen; if (bedOpen) obstacles.push(sofaBed.footprint); }
-    blocked = blockedBy(obstacles);
-  };
   const applyLight = () => {
     lights.set(night, inside); city.setNight(night);
     scene.environmentIntensity = night ? 0.16 : inside ? 0.42 : 0.5;
@@ -162,7 +154,6 @@ export const createViewer = (container: HTMLElement, labelContainer: HTMLElement
   return {
     go, refreshShadows,
     setNight: (next: boolean) => { night = next; document.body.classList.toggle('night', next); applyLight(); },
-    setSofaBed: (next: boolean) => { bedOpen = next; placeSofaBed(); refreshShadows(); },
     setMeasures: (next: boolean) => { measures = next; wake(); },
     hold: (move: Move) => { takeOver(); moves.add(move); wake(); },
     release: (move: Move) => { moves.delete(move); },
@@ -171,7 +162,7 @@ export const createViewer = (container: HTMLElement, labelContainer: HTMLElement
         if (furniture) scene.remove(furniture.low, furniture.up);
         furniture = layer; layer.up.visible = inside;
         scene.add(layer.low, layer.up);
-        placeSofaBed();
+        blocked = blockedBy([...shell.layer.solids, ...layer.solids]);
       }
       applyLight();
       await renderer.compileAsync(scene, inside ? eye : model);
