@@ -1,0 +1,72 @@
+import * as THREE from 'three';
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('three/addons/loaders/GLTFLoader.js', async () => {
+  const { BoxGeometry, Group, Mesh, MeshStandardMaterial } = await import('three');
+  class GLTFLoader {
+    setMeshoptDecoder() { return this; }
+    async loadAsync(url: string) {
+      if (url.includes('horse_statue')) throw new Error('offline');
+      const scene = new Group();
+      for (const name of ['table', 'chair_02']) { const mesh = new Mesh(new BoxGeometry(1, 2, 1), new MeshStandardMaterial()); mesh.name = name; mesh.position.set(3, 5, 0); scene.add(mesh); }
+      return { scene };
+    }
+  }
+  return { GLTFLoader };
+});
+
+import { stops, views } from '../src/entities/apartment/plan';
+import { buildShell } from '../src/entities/apartment/shell';
+import { createLights } from '../src/entities/apartment/lights';
+import { buildDecor, decorIds } from '../src/entities/decor/decors';
+import { blockedBy } from '../src/features/walk/walk';
+import { findPath, nearestFree } from '../src/shared/lib/grid-path';
+
+const shell = buildShell();
+
+describe.each(decorIds)('%s', (id) => {
+  const { layer, loadModels } = buildDecor(id);
+  const blocked = blockedBy([...shell.layer.solids, ...layer.solids]);
+
+  it.each(stops)('lets a visitor walk from the front door to $id', ({ at }) => {
+    const [x, z] = nearestFree(blocked, at);
+    expect(Math.hypot(x - at[0], z - at[1])).toBeLessThan(0.3);
+    expect(findPath(blocked, stops[0].at, at)).not.toBeNull();
+  });
+
+  it('keeps furniture inside the apartment', () => {
+    const bounds = new THREE.Box3().setFromObject(layer.low).union(new THREE.Box3().setFromObject(layer.up));
+    expect(bounds.min.x).toBeGreaterThanOrEqual(-0.01);
+    expect(bounds.min.z).toBeGreaterThanOrEqual(-0.01);
+    expect(bounds.max.x).toBeLessThanOrEqual(7.21);
+    expect(bounds.max.z).toBeLessThanOrEqual(5.66);
+    expect(bounds.max.y).toBeLessThanOrEqual(2.51);
+  });
+
+  it('draws fitted furniture with one mesh per material and shadow mode', () => {
+    const meshes = [layer.low, layer.up].flatMap((group) => group.children.filter((child) => child instanceof THREE.Mesh));
+    expect(meshes.length).toBeLessThan(45);
+  });
+
+  it('counts the models that failed to download', async () => {
+    expect(await loadModels()).toBe(id === 'alto-padrao' ? 1 : 0);
+  });
+});
+
+it('gives the modular decor more cupboard space than the luxury one', () => {
+  expect(buildDecor('modulados').layer.storage).toBeGreaterThan(buildDecor('alto-padrao').layer.storage);
+});
+
+it('switches lamps on at night and the sun off', () => {
+  const lights = createLights(true);
+  const sun = lights.group.children.find((child) => child instanceof THREE.DirectionalLight);
+  const lamp = lights.group.children.find((child) => child instanceof THREE.PointLight);
+  lights.set(true, true); expect([sun?.intensity, lamp?.visible]).toEqual([0, true]);
+  lights.set(false, true); expect(lamp?.intensity).toBeCloseTo(1.6);
+  lights.set(false, false); expect(lamp?.visible).toBe(false);
+});
+
+it('stands every indoor camera inside the walls', () => {
+  const blocked = blockedBy(shell.layer.solids);
+  for (const view of Object.values(views)) if ('at' in view) expect(blocked(view.at[0], view.at[2])).toBe(false);
+});
