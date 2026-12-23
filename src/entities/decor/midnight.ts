@@ -2,7 +2,7 @@ import { model } from '../../shared/scene/assets';
 import { CEILING, box, cyl, low, solid, split, up } from '../../shared/scene/primitives';
 import { bookPile, books, candles, ledLine, placeSetting, throwBlanket } from '../furniture/details';
 import { cupboard, doubleBed, fittedKitchen, laundryCupboard, painting, pillow, slats, sofa, television, wallPanels } from '../furniture/furniture';
-import { buildGamingOffice } from '../furniture/gaming-office';
+import { buildOffice } from '../furniture/office';
 import { palette } from '../look/palette';
 
 const living = () => {
@@ -42,7 +42,7 @@ const dining = () => {
 const outdoors = () => {
   model('outdoor_table_chair_set_01', .64, 5.22, { angle: Math.PI / 2, without: 'chair_02' }); model('potted_plant_04', .84, 5.22, { y: .73, scale: .7 });
   slats(.03, 4.76, 5.6, 0, 2.1, 1); ledLine(.03, .045, 2.1, 2.112, 4.78, 5.58);
-  model('potted_plant_01', 2.24, 5.3); model('potted_plant_02', 2.36, 4.98, { scale: .6 });
+  model('potted_plant_01', 2.33, 5.33, { y: .68, scale: .7 }); model('potted_plant_02', 2.33, 4.98, { y: .68, scale: .5 });
   solid(0, 1.24, 4.86, 5.6); solid(1.98, 2.55, 4.8, 5.6);
 };
 
@@ -78,5 +78,5 @@ export const buildMidnight = () => {
   laundryCupboard(palette.cabinet);
   model('potted_plant_04', .36, 1.06, { y: .9, scale: .55 });
   living(); dining(); outdoors(); hall(); suite();
-  buildGamingOffice();
+  buildOffice();
 };

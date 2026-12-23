@@ -29,7 +29,6 @@ export const createLights = (compact: boolean) => {
     hemisphere.intensity = night ? 0.1 : inside ? 0.75 : 0.7;
     for (const { light, power } of lamps) { light.intensity = power * (night ? 7 : inside ? 1.6 : 0); light.visible = light.intensity > 0; }
     palette.glow.emissiveIntensity = night ? 3 : inside ? 1.4 : 0.3;
-    palette.neon.emissiveIntensity = night ? 2.4 : inside ? 1.3 : 0.6;
   };
   return { group, set };
 };

@@ -1,7 +1,7 @@
 import { model } from '../../shared/scene/assets';
 import { CEILING, box, cyl, low, solid, split, up } from '../../shared/scene/primitives';
 import { cupboard, doubleBed, fittedKitchen, laundryCupboard, painting, pillow, television, wallPanels } from '../furniture/furniture';
-import { buildGamingOffice } from '../furniture/gaming-office';
+import { buildOffice } from '../furniture/office';
 import { palette } from '../look/palette';
 
 export const buildLuxury = () => {
@@ -35,7 +35,7 @@ export const buildLuxury = () => {
   box(up, 0, .22, 2.4, CEILING, 2.6, 4.45, palette.ceiling); box(up, .22, .232, 2.42, 2.45, 2.6, 4.45, palette.glow).castShadow = false;
 
   // terrace
-  model('outdoor_table_chair_set_01', .64, 5.22, { angle: Math.PI / 2, without: 'chair_02' }); model('potted_plant_01', 2.22, 5.27); model('potted_plant_04', .84, 5.22, { y: .73, scale: .7 });
+  model('outdoor_table_chair_set_01', .64, 5.22, { angle: Math.PI / 2, without: 'chair_02' }); model('potted_plant_01', 2.33, 5.27, { y: .68, scale: .75 }); model('potted_plant_04', .84, 5.22, { y: .73, scale: .7 });
   solid(0, 1.24, 4.86, 5.6); solid(2, 2.5, 5, 5.6);
 
   // hall
@@ -58,5 +58,5 @@ export const buildLuxury = () => {
   model('brass_vase_04', 6.96, 3.82, { y: .52 }); solid(5.2, 7.2, 1.8, 4);
   split(4.8, 4.815, 0, CEILING, 2.2, 3.7, palette.slab); television(4.815, 1, 2.44, 3.4, 1.05); solid(4.8, 4.87, 2.2, 3.7);
 
-  buildGamingOffice();
+  buildOffice();
 };
