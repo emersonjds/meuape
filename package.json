@@ -1,0 +1,16 @@
+{
+  "name": "meuape",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js src/index.html --bundle --minify --format=iife --loader:.html=copy --outdir=dist",
+    "dev": "esbuild src/main.js src/index.html --bundle --format=iife --loader:.html=copy --outdir=dist --servedir=dist --watch"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
