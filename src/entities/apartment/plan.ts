@@ -33,10 +33,30 @@ export const stops = [
 export type Stop = { id: StopId; label: string; at: Point; look: Vector };
 export type StopId = (typeof stops)[number]['id'];
 
-// Indoor units hang on the facade wall, over the openings; x is their centre.
-export const airConditioners = [{ room: 'sala', x: 1.25, wall: 4.6 }, { room: 'escritório', x: 3.745, wall: 4.6 }, { room: 'suíte', x: 6, wall: 4.1 }] as const;
+const rooms: readonly { stop: StopId; x: Point; z: Point }[] = [
+  { stop: 'cozinha', x: [0, 2.5], z: [0, 1.7] },
+  { stop: 'sala', x: [0, 2.5], z: [1.7, 4.65] },
+  { stop: 'terraco', x: [0, 2.6], z: [4.65, 5.65] },
+  { stop: 'banho-social', x: [2.5, 4.75], z: [0, 1.1] },
+  { stop: 'circulacao', x: [2.5, 4.75], z: [1.1, 2.2] },
+  { stop: 'escritorio', x: [2.5, 4.75], z: [2.2, 4.65] },
+  { stop: 'banho-suite', x: [4.75, 7.3], z: [0, 1.1] },
+  { stop: 'suite', x: [4.75, 7.3], z: [1.1, 4.2] },
+];
 
-// Open position of each leaf: it runs on a rail in front of the wall beside the opening.
+export const roomAt = (x: number, z: number): Stop | undefined => {
+  const room = rooms.find(
+    (area) => x >= area.x[0] && x < area.x[1] && z >= area.z[0] && z < area.z[1],
+  );
+  return stops.find(({ id }) => id === room?.stop);
+};
+
+export const airConditioners = [
+  { room: 'sala', x: 1.25, wall: 4.6 },
+  { room: 'escritório', x: 3.745, wall: 4.6 },
+  { room: 'suíte', x: 6, wall: 4.1 },
+] as const;
+
 export const slidingDoors = [
   { room: 'office', leaf: [3.83, 4.6, 2.206, 2.241], opening: 3.12 },
   { room: 'main bathroom', leaf: [3.2, 3.84, 1.055, 1.09], opening: 2.63 },
@@ -45,6 +65,11 @@ export const slidingDoors = [
 ] as const;
 
 export const roomLabels = [
-  { title: 'Estar, jantar e cozinha', size: '2,40 × 4,60 m', at: [1.25, 2.1] }, { title: 'Suíte', size: '2,40 × 2,90 m', at: [6, 3] }, { title: 'Escritório', size: '2,10 × 2,40 m', at: [3.6, 3.4] },
-  { title: 'Banho 1', size: '2,38 × 1,10 m', at: [6, 0.55] }, { title: 'Banho 2', size: '2,08 × 1,10 m', at: [3.6, 0.55] }, { title: 'Terraço', size: '2,55 × 0,90 m', at: [1.3, 5.2] }, { title: 'Circulação', size: '1,55 × 0,90 m', at: [3.2, 1.65] },
+  { title: 'Estar, jantar e cozinha', size: '2,40 × 4,60 m', at: [1.25, 2.1] },
+  { title: 'Suíte', size: '2,40 × 2,90 m', at: [6, 3] },
+  { title: 'Escritório', size: '2,10 × 2,40 m', at: [3.6, 3.4] },
+  { title: 'Banho 1', size: '2,38 × 1,10 m', at: [6, 0.55] },
+  { title: 'Banho 2', size: '2,08 × 1,10 m', at: [3.6, 0.55] },
+  { title: 'Terraço', size: '2,55 × 0,90 m', at: [1.3, 5.2] },
+  { title: 'Circulação', size: '1,55 × 0,90 m', at: [3.2, 1.65] },
 ] as const;
