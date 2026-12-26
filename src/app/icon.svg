@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Meu apê em 3D</title>
+  <path fill="#1b1b1d" d="M0 0h512v512H0z" />
+  <path fill="#c6c9ce" d="M96 208l160-80v136L96 344z" />
+  <path fill="#8d929a" d="M256 128l160 80v136l-160-80z" />
+  <path fill="#c58a5c" d="M256 264l160 80-160 80-160-80z" />
+  <path fill="#1b1b1d" d="M136 238l48-24v86l-48 24z" />
+  <path fill="#dfeaf2" d="M304 190l72 36v56l-72-36z" />
+  <path fill="#22304a" d="M256 312l64 32-64 32-64-32z" />
+</svg>
