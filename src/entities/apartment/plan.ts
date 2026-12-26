@@ -34,7 +34,11 @@ export type Stop = { id: StopId; label: string; at: Point; look: Vector };
 export type StopId = (typeof stops)[number]['id'];
 
 // Indoor units hang on the facade wall, over the openings; x is their centre.
-export const airConditioners = [{ room: 'sala', x: 1.25, wall: 4.6 }, { room: 'escritório', x: 3.745, wall: 4.6 }, { room: 'suíte', x: 6, wall: 4.1 }] as const;
+export const airConditioners = [
+  { room: 'sala', x: 1.25, wall: 4.6 },
+  { room: 'escritório', x: 3.745, wall: 4.6 },
+  { room: 'suíte', x: 6, wall: 4.1 },
+] as const;
 
 // Open position of each leaf: it runs on a rail in front of the wall beside the opening.
 export const slidingDoors = [
@@ -45,6 +49,11 @@ export const slidingDoors = [
 ] as const;
 
 export const roomLabels = [
-  { title: 'Estar, jantar e cozinha', size: '2,40 × 4,60 m', at: [1.25, 2.1] }, { title: 'Suíte', size: '2,40 × 2,90 m', at: [6, 3] }, { title: 'Escritório', size: '2,10 × 2,40 m', at: [3.6, 3.4] },
-  { title: 'Banho 1', size: '2,38 × 1,10 m', at: [6, 0.55] }, { title: 'Banho 2', size: '2,08 × 1,10 m', at: [3.6, 0.55] }, { title: 'Terraço', size: '2,55 × 0,90 m', at: [1.3, 5.2] }, { title: 'Circulação', size: '1,55 × 0,90 m', at: [3.2, 1.65] },
+  { title: 'Estar, jantar e cozinha', size: '2,40 × 4,60 m', at: [1.25, 2.1] },
+  { title: 'Suíte', size: '2,40 × 2,90 m', at: [6, 3] },
+  { title: 'Escritório', size: '2,10 × 2,40 m', at: [3.6, 3.4] },
+  { title: 'Banho 1', size: '2,38 × 1,10 m', at: [6, 0.55] },
+  { title: 'Banho 2', size: '2,08 × 1,10 m', at: [3.6, 0.55] },
+  { title: 'Terraço', size: '2,55 × 0,90 m', at: [1.3, 5.2] },
+  { title: 'Circulação', size: '1,55 × 0,90 m', at: [3.2, 1.65] },
 ] as const;

@@ -1,30 +1,62 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Meu apê em 3D</title>
-<meta name="description" content="Tour 3D por um apartamento com quatro decorações, oito estilos e as cores de 2027.">
-<link rel="stylesheet" href="/src/app/styles.css">
-</head>
-<body>
-<main id="stage"></main>
-<header><h1>Meu apê em 3D</h1><p><span class="out">Arraste para girar, role para aproximar.</span><span class="in">Arraste para olhar em volta. Ande com <span class="keys">W A S D ou </span>as setas.</span></p></header>
-<div class="bar" id="tools">
-<button id="start-tour" class="primary">Tour</button>
-<button id="decorate" aria-pressed="false" aria-controls="panel">Decorar</button>
-<button id="night" aria-pressed="false">Noite</button>
-<button id="measures" aria-pressed="false">Medidas</button>
-</div>
-<form id="panel" hidden aria-label="Decorar"><button type="button" id="close-panel">Fechar</button></form>
-<div id="labels"></div>
-<div class="bar" id="pad"><button data-move="forward" aria-label="Andar para a frente">▲</button><button data-move="turnLeft" aria-label="Virar à esquerda">◀</button><button data-move="back" aria-label="Andar para trás">▼</button><button data-move="turnRight" aria-label="Virar à direita">▶</button></div>
-<nav class="bar" id="views" aria-label="Ambientes"></nav>
-<section id="tour-bar" hidden aria-label="Tour guiado">
-<div aria-live="polite"><b data-tour="room"></b> <span data-tour="step"></span><p data-tour="tip"></p></div>
-<div class="actions"><button id="tour-toggle" data-tour="toggle">Pausar</button><button id="tour-next" data-tour="next">Próximo</button><button id="tour-exit">Sair</button></div>
-</section>
-<div id="status" role="status"><span id="status-text">Montando a decoração…</span><button id="retry" hidden>Tentar de novo</button></div>
-<script type="module" src="/src/app/main.ts"></script>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Meu apê em 3D</title>
+    <meta
+      name="description"
+      content="Tour 3D por um apartamento com quatro decorações, oito estilos e as cores de 2027."
+    >
+    <link rel="stylesheet" href="/src/app/styles.css">
+  </head>
+  <body>
+    <main id="stage"></main>
+    <header>
+      <h1>Meu apê em 3D</h1>
+      <p>
+        <span class="out">Arraste para girar, role para aproximar.</span
+        ><span class="in"
+          >Arraste para olhar em volta. Ande com <span class="keys">W A S D ou </span>as
+          setas.</span
+        >
+      </p>
+    </header>
+    <div class="bar" id="tools">
+      <button type="button" id="start-tour" class="primary">Tour</button>
+      <button type="button" id="decorate" aria-pressed="false" aria-controls="panel">
+        Decorar
+      </button>
+      <button type="button" id="night" aria-pressed="false">Noite</button>
+      <button type="button" id="measures" aria-pressed="false">Medidas</button>
+    </div>
+    <form id="panel" hidden aria-label="Decorar">
+      <button type="button" id="close-panel">Fechar</button>
+    </form>
+    <div id="labels"></div>
+    <div class="bar" id="pad">
+      <button type="button" data-move="forward" aria-label="Andar para a frente">▲</button
+      ><button type="button" data-move="turnLeft" aria-label="Virar à esquerda">◀</button
+      ><button type="button" data-move="back" aria-label="Andar para trás">▼</button
+      ><button type="button" data-move="turnRight" aria-label="Virar à direita">▶</button>
+    </div>
+    <nav class="bar" id="views" aria-label="Ambientes"></nav>
+    <section id="tour-bar" hidden aria-label="Tour guiado">
+      <div aria-live="polite">
+        <b data-tour="room"></b>
+        <span data-tour="step"></span>
+        <p data-tour="tip"></p>
+      </div>
+      <div class="actions">
+        <button type="button" id="tour-toggle" data-tour="toggle">Pausar</button
+        ><button type="button" id="tour-next" data-tour="next">Próximo</button
+        ><button type="button" id="tour-exit">Sair</button>
+      </div>
+    </section>
+    <div id="status" role="status">
+      <span id="status-text">Montando a decoração…</span
+      ><button type="button" id="retry" hidden>Tentar de novo</button>
+    </div>
+    <script type="module" src="/src/app/main.ts"></script>
+  </body>
 </html>

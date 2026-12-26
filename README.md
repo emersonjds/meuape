@@ -6,7 +6,7 @@ Live: https://meuape-3d.netlify.app
 
 ## What it does
 
-- **Decors** change the furniture: *Noturno* (black, graphite, brown and dark blue; opens first), *Prata* (silver, grey, black, brown), *Alto padrão* (walnut, marble, brass) and *Modulados* (fitted cupboards up to the ceiling; benches, poufs and beds double as storage).
+- **Decors** change the furniture: _Noturno_ (black, graphite, brown and dark blue; opens first), _Prata_ (silver, grey, black, brown), _Alto padrão_ (walnut, marble, brass) and _Modulados_ (fitted cupboards up to the ceiling; benches, poufs and beds double as storage).
 - **Styles** and **2027 colours** swap materials over any decor without rebuilding it.
 - **Bedroom 1** is an office in every decor: a wall-to-wall bench with two 27" monitors and an upright dock for two laptops, one PC that also drives a 43" TV for controller play, a task chair, a gaming recliner with footrest, bookcases and task lighting.
 - **Sliding doors** in every room, on rails in front of the wall, plus sliding leaves on the wardrobe and cupboards. Only the front door and the appliances swing.
@@ -28,13 +28,13 @@ pnpm build
 
 Imports only point down the list.
 
-| Layer | Holds |
-| --- | --- |
-| `src/app` | start-up and styles |
-| `src/widgets` | viewer, decor panel, tour bar |
-| `src/features` | tour, walk, look selection |
-| `src/entities` | apartment shell, furniture, decors, looks |
-| `src/shared` | scene primitives, asset loading, path finding |
+| Layer          | Holds                                         |
+| -------------- | --------------------------------------------- |
+| `src/app`      | start-up and styles                           |
+| `src/widgets`  | viewer, decor panel, tour bar                 |
+| `src/features` | tour, walk, look selection                    |
+| `src/entities` | apartment shell, furniture, decors, looks     |
+| `src/shared`   | scene primitives, asset loading, path finding |
 
 To add a decor, write its builder in `src/entities/decor` and register it in `decors.ts`. The tests check that every tour stop is reachable and that the furniture stays inside the walls. To add a style, append it to `src/entities/look/styles.ts`.
 
