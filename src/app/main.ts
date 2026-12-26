@@ -6,6 +6,7 @@ import type { Move } from '../features/walk/walk';
 import { mountDecorPanel } from '../widgets/decor-panel/decor-panel';
 import { createTourBar } from '../widgets/tour-bar/tour-bar';
 import { createViewer } from '../widgets/viewer/viewer';
+import { saveForOffline } from './offline';
 
 const byId = <T extends HTMLElement>(id: string, type: new () => T) => {
   const found = document.getElementById(id);
@@ -21,6 +22,15 @@ const say = (message: string, failed = false) => {
   statusText.textContent = message;
   status.hidden = !message;
   retry.hidden = !failed;
+};
+
+const announceOffline = () => {
+  if (!status.hidden) return;
+  const message = 'Pronto para usar sem internet.';
+  say(message);
+  setTimeout(() => {
+    if (statusText.textContent === message) say('');
+  }, 4000);
 };
 
 const start = () => {
@@ -139,6 +149,7 @@ const start = () => {
   if (flags.includes('decorar')) decorate.click();
   void show(choice).then(() => {
     if (flags.includes('tour')) startTour();
+    void saveForOffline(announceOffline);
   });
   if (import.meta.env.DEV || flags.includes('stats')) Object.assign(window, { viewer });
 };
