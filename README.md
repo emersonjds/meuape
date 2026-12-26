@@ -12,6 +12,7 @@ Live: https://meuape-3d.netlify.app
 - **Sliding doors** in every room, on rails in front of the wall, plus sliding leaves on the wardrobe and cupboards. Only the front door and the appliances swing.
 - **Air conditioning**: indoor units in the living room, office and suite, above the facade openings, with one outdoor unit behind louvres on the terrace.
 - **Guided tour** walks through ten stops along collision-free paths. Dragging or pressing a key pauses it, so the visitor can look around and resume. With reduced motion enabled it cuts between stops.
+- **Touch first**, for phones and for tablets handed to a client: one finger turns the plan, a pinch zooms where the fingers are, twisting two fingers rotates it, and a double tap on a room walks into it. Inside, one finger looks around and a pinch zooms. Turning the device frames the plan again.
 - **Free walk** with W A S D, arrow keys or on-screen buttons.
 - The address keeps the choice, for example `#modulados,japandi,aqua-splash`. Add a view (`sala`), `noite`, `medidas` or `tour` to open there.
 
@@ -21,6 +22,8 @@ Live: https://meuape-3d.netlify.app
 pnpm install
 pnpm dev
 pnpm test
+pnpm lint
+pnpm format
 pnpm build
 ```
 
@@ -44,7 +47,9 @@ Coverage thresholds (90%) apply to `entities`, `features` and `shared`. The WebG
 
 - Static furniture is merged into one mesh per material.
 - Frames render only while something moves; shadows render only when the scene changes.
-- The pixel ratio drops while frames are slow and returns to full sharpness at rest.
+- The pixel ratio drops while frames are slow and returns to full sharpness at rest. Touch devices start moving at a ratio of 1.5 and never go below 1.
+- Every device gets the full-resolution textures.
+- A lost WebGL context, common when a tablet returns from the background, reloads the page with the same choice.
 - Models use meshopt compression and WebP textures, and download only for the decor in use.
 - Hashed assets are cached as immutable.
 
