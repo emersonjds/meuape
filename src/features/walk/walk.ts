@@ -19,6 +19,16 @@ const SPEED = 1.35;
 const TURN = 1.7;
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 
+const NARROW = Math.tan((25 * Math.PI) / 180);
+
+export const clampFov = (degrees: number) => clamp(degrees, 40, 85);
+
+export const restingFov = (aspect: number) =>
+  Math.max(70, clampFov((Math.atan(NARROW / aspect) * 360) / Math.PI));
+
+export const pinchFov = (degrees: number, before: number, after: number) =>
+  before && after ? clampFov((degrees * before) / after) : degrees;
+
 export const blockedBy =
   (solids: readonly Solid[]): Blocked =>
   (x, z) =>

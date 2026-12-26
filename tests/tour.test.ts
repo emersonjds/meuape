@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
+import { roomAt } from '../src/entities/apartment/plan';
 import { aim, createTour, type TourStop } from '../src/features/tour/tour';
-import { blockedBy, isMove, type Move, walk } from '../src/features/walk/walk';
+import {
+  blockedBy,
+  isMove,
+  type Move,
+  pinchFov,
+  restingFov,
+  walk,
+} from '../src/features/walk/walk';
+import { twist } from '../src/shared/lib/gesture';
 import { findPath, nearestFree } from '../src/shared/lib/grid-path';
 
 const open = () => false;
@@ -14,6 +23,42 @@ const run = (tour: ReturnType<typeof createTour>, seconds: number) => {
   for (let elapsed = 0; elapsed < seconds; elapsed += 1 / 60) current = tour.update(1 / 60);
   return current;
 };
+
+describe('field of view', () => {
+  it('widens on a phone held upright and stays put on tablets and desktops', () => {
+    expect(restingFov(375 / 812)).toBe(85);
+    expect(restingFov(820 / 1180)).toBe(70);
+    expect(restingFov(1180 / 820)).toBe(70);
+  });
+  it('zooms in when the fingers spread, within limits', () => {
+    expect(pinchFov(70, 100, 125)).toBe(56);
+    expect(pinchFov(70, 100, 1000)).toBe(40);
+    expect(pinchFov(70, 100, 20)).toBe(85);
+    expect(pinchFov(70, 100, 0)).toBe(70);
+  });
+});
+
+describe('touch on the floor plan', () => {
+  it('finds the room under the finger', () => {
+    const expected = [
+      [1.2, 0.8, 'cozinha'],
+      [1.2, 3, 'sala'],
+      [1.3, 5.2, 'terraco'],
+      [3.2, 1.65, 'circulacao'],
+      [3.6, 3.4, 'escritorio'],
+      [3.6, 0.55, 'banho-social'],
+      [6, 3, 'suite'],
+      [6, 0.55, 'banho-suite'],
+    ] as const;
+    for (const [x, z, room] of expected) expect(roomAt(x, z)?.id).toBe(room);
+    expect(roomAt(-1, 2)).toBeUndefined();
+    expect(roomAt(9, 2)).toBeUndefined();
+  });
+  it('follows two fingers turning around each other', () => {
+    expect(twist([0, 0], [10, 0], [0, 10])).toBeCloseTo(Math.PI / 2);
+    expect(twist([0, 0], [-10, 1], [-10, -1])).toBeCloseTo(0.1993, 3);
+  });
+});
 
 describe('guided tour', () => {
   it('walks to a stop, faces it, then moves on until it finishes', () => {
