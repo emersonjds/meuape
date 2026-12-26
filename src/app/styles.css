@@ -10,6 +10,8 @@
   --text: #d9d8d6;
   --steel: #c6c9ce;
   --copper: #c58a5c;
+  --edge-bottom: max(18px, env(safe-area-inset-bottom));
+  --edge-right: max(16px, env(safe-area-inset-right));
 }
 body {
   margin: 0;
@@ -36,8 +38,14 @@ header {
   position: fixed;
   top: 0;
   left: 0;
-  padding: 22px 24px;
+  padding: calc(22px + env(safe-area-inset-top)) 24px 22px calc(24px + env(safe-area-inset-left));
   pointer-events: none;
+}
+body:not(.night, .inside) header {
+  text-shadow:
+    0 0 4px #d5d4d2,
+    0 0 10px #d5d4d2,
+    0 0 16px #d5d4d2;
 }
 h1 {
   margin: 0;
@@ -94,7 +102,7 @@ button.primary {
 }
 #views {
   left: 50%;
-  bottom: max(18px, env(safe-area-inset-bottom));
+  bottom: var(--edge-bottom);
   transform: translateX(-50%);
   max-width: calc(100vw - 24px);
   overflow-x: auto;
@@ -102,19 +110,21 @@ button.primary {
   touch-action: pan-x;
 }
 #tools {
-  top: 16px;
-  right: 16px;
+  top: max(16px, env(safe-area-inset-top));
+  right: var(--edge-right);
 }
 #pad {
   display: none;
-  right: 16px;
-  bottom: 88px;
+  right: var(--edge-right);
+  bottom: calc(var(--edge-bottom) + 70px);
   grid-template-columns: repeat(3, 48px);
 }
 #pad button {
   padding: 0;
   touch-action: none;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 #pad button:first-child {
   grid-column: 2;
@@ -124,9 +134,9 @@ button.primary {
 }
 #panel {
   position: fixed;
-  top: 80px;
-  right: 16px;
-  bottom: 88px;
+  top: calc(max(16px, env(safe-area-inset-top)) + 64px);
+  right: var(--edge-right);
+  bottom: calc(var(--edge-bottom) + 70px);
   width: 330px;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -215,7 +225,7 @@ fieldset p {
 #tour-bar {
   position: fixed;
   left: 50%;
-  bottom: max(18px, env(safe-area-inset-bottom));
+  bottom: var(--edge-bottom);
   transform: translateX(-50%);
   display: flex;
   align-items: center;
@@ -251,7 +261,7 @@ fieldset p {
 #status {
   position: fixed;
   left: 50%;
-  bottom: 92px;
+  bottom: calc(var(--edge-bottom) + 74px);
   transform: translateX(-50%);
   display: flex;
   align-items: center;
@@ -280,7 +290,8 @@ fieldset p {
   display: block;
   font-weight: 600;
 }
-.in {
+.in,
+.touch {
   display: none;
 }
 body.inside .in {
@@ -293,8 +304,12 @@ body.touring #views {
   display: none;
 }
 @media (pointer: coarse) {
-  .keys {
+  .keys,
+  .mouse {
     display: none;
+  }
+  .touch {
+    display: inline;
   }
   body.inside #pad {
     display: grid;
@@ -305,12 +320,12 @@ body.touring #views {
 }
 @media (max-width: 640px) {
   header {
-    padding: 74px 16px 0;
+    padding: calc(74px + env(safe-area-inset-top)) 16px 0;
   }
   #tools {
     left: 12px;
     right: auto;
-    top: 12px;
+    top: max(12px, env(safe-area-inset-top));
   }
   #tools button {
     padding: 0 12px;
@@ -325,7 +340,8 @@ body.touring #views {
     right: 0;
     bottom: 0;
     width: auto;
-    height: 56vh;
+    height: 56dvh;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
     border-radius: 14px 14px 0 0;
     z-index: 2;
   }
@@ -340,6 +356,6 @@ body.touring #views {
   }
   #status {
     bottom: auto;
-    top: 128px;
+    top: calc(128px + env(safe-area-inset-top));
   }
 }
