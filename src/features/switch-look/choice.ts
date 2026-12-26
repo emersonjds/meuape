@@ -1,4 +1,4 @@
-import { decorIds, decors, type DecorId } from '../../entities/decor/decors';
+import { type DecorId, decorIds, decors } from '../../entities/decor/decors';
 import type { Look } from '../../entities/look/palette';
 import { styles, yearColors } from '../../entities/look/styles';
 
