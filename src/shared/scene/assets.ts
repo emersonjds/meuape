@@ -23,12 +23,7 @@ const urlOf = (urls: UrlByPath, path: string) => {
 
 let textureLoader: THREE.ImageBitmapLoader | undefined;
 const bitmapLoader = () => {
-  if (textureLoader) return textureLoader;
-  const compact = matchMedia('(pointer: coarse)').matches;
-  textureLoader = new THREE.ImageBitmapLoader().setOptions({
-    imageOrientation: 'flipY',
-    ...(compact ? { resizeWidth: 512, resizeHeight: 512 } : {}),
-  });
+  textureLoader ??= new THREE.ImageBitmapLoader().setOptions({ imageOrientation: 'flipY' });
   return textureLoader;
 };
 
@@ -50,7 +45,7 @@ export const loadTexture = (
       texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
       texture.repeat.set(1 / metres, 1 / metres);
       texture.rotation = turned ? Math.PI / 2 : 0;
-      texture.anisotropy = 4;
+      texture.anisotropy = 8;
       texture.colorSpace = colorSpace;
       texture.needsUpdate = true;
       return texture;
