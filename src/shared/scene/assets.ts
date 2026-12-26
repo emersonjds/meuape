@@ -27,44 +27,57 @@ const bitmapLoader = () => {
   return textureLoader;
 };
 
-const textures = new Map<string, Promise<THREE.Texture>>();
-export const loadTexture = (
+const loadOnce = <Loaded>(load: (name: string) => Promise<Loaded>) => {
+  const started = new Map<string, Promise<Loaded>>();
+  return (name: string) => {
+    const cached = started.get(name);
+    if (cached) return cached;
+    const loading = load(name);
+    started.set(name, loading);
+    loading.catch(() => started.delete(name));
+    return loading;
+  };
+};
+
+const loadImage = loadOnce(async (name) => {
+  const image = await bitmapLoader().loadAsync(
+    urlOf(textureUrls, `../assets/textures/${name}.webp`),
+  );
+  const source = new THREE.TextureSource(image);
+  source.needsUpdate = true;
+  return { source, release: () => image.close() };
+});
+
+const textures = new Map<string, THREE.Texture>();
+export const loadTexture = async (
   name: string,
   metres: number,
   turned: boolean,
   colorSpace: THREE.ColorSpace,
 ) => {
+  const { source, release } = await loadImage(name);
   const key = [name, metres, turned].join();
   const cached = textures.get(key);
   if (cached) return cached;
-  const loading = bitmapLoader()
-    .loadAsync(urlOf(textureUrls, `../assets/textures/${name}.webp`))
-    .then((image) => {
-      const texture = new THREE.Texture(image);
-      texture.flipY = false;
-      texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-      texture.repeat.set(1 / metres, 1 / metres);
-      texture.rotation = turned ? Math.PI / 2 : 0;
-      texture.anisotropy = 8;
-      texture.colorSpace = colorSpace;
-      texture.needsUpdate = true;
-      return texture;
-    });
-  textures.set(key, loading);
-  loading.catch(() => textures.delete(key));
-  return loading;
+  const texture = new THREE.Texture();
+  texture.source = source;
+  texture.flipY = false;
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(1 / metres, 1 / metres);
+  texture.rotation = turned ? Math.PI / 2 : 0;
+  texture.anisotropy = 8;
+  texture.colorSpace = colorSpace;
+  // needsUpdate would mark the shared source too and upload it again after release.
+  texture.version = 1;
+  texture.onUpdate = release;
+  textures.set(key, texture);
+  return texture;
 };
 
 const modelLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-const sources = new Map<string, Promise<GLTF>>();
-const loadSource = (id: string) => {
-  const cached = sources.get(id);
-  if (cached) return cached;
-  const loading = modelLoader.loadAsync(urlOf(modelUrls, `../assets/models/${id}.glb`));
-  sources.set(id, loading);
-  loading.catch(() => sources.delete(id));
-  return loading;
-};
+const loadSource = loadOnce<GLTF>(async (id) =>
+  modelLoader.loadAsync(urlOf(modelUrls, `../assets/models/${id}.glb`)),
+);
 
 type Placement = {
   y?: number;

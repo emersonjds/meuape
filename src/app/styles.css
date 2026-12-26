@@ -28,7 +28,7 @@ body {
 #stage {
   position: fixed;
   inset: 0;
-  overflow: hidden;
+  contain: strict;
 }
 canvas {
   display: block;
@@ -285,6 +285,8 @@ fieldset p {
   text-align: center;
   pointer-events: none;
   white-space: nowrap;
+  contain: layout paint style;
+  will-change: transform;
 }
 .label b {
   display: block;

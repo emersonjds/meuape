@@ -60,6 +60,25 @@ it('retries a texture that failed', async () => {
   await expect(applyLook({ wall: { surface: 'unknown' } })).rejects.toThrow('Missing asset');
 });
 
+it('uploads one image for every size a surface is used in and frees it afterwards', async () => {
+  const close = vi.fn();
+  const load = vi
+    .spyOn(THREE.ImageBitmapLoader.prototype, 'loadAsync')
+    .mockResolvedValue({ width: 1, height: 1, close });
+  await applyLook({
+    wall: { surface: 'Marble012', metres: 5 },
+    tile: { surface: 'Marble012', metres: 7 },
+  });
+  const { wall, tile } = palette;
+  expect(load.mock.calls.filter(([url]) => url.includes('Marble012-color'))).toHaveLength(1);
+  expect(wall.map?.repeat.x).toBeCloseTo(1 / 5);
+  expect(tile.map?.repeat.x).toBeCloseTo(1 / 7);
+  expect(tile.map?.source).toBe(wall.map?.source);
+  expect(wall.map?.source.version).toBe(1);
+  if (wall.map) wall.map.onUpdate?.(wall.map);
+  expect(close).toHaveBeenCalledOnce();
+});
+
 it('starts below full sharpness when asked and climbs while frames are fast', () => {
   const ratio = createAdaptiveRatio(2, 1.25);
   expect(ratio.current()).toBe(1.25);

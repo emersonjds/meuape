@@ -107,6 +107,11 @@ export const createViewer = (
     wake();
   };
 
+  const settle = async () => {
+    await renderer.compileAsync(scene, inside ? eye : model);
+    refreshShadows();
+  };
+
   const projected = new THREE.Vector3();
   const labels = roomLabels.map(({ title, size, at: [x, z] }) => {
     const node = document.createElement('div'),
@@ -327,7 +332,7 @@ export const createViewer = (
 
   return {
     go,
-    refreshShadows,
+    settle,
     setNight: (next: boolean) => {
       night = next;
       document.body.classList.toggle('night', next);
@@ -354,8 +359,7 @@ export const createViewer = (
         blocked = blockedBy([...shell.layer.solids, ...layer.solids]);
       }
       applyLight();
-      await renderer.compileAsync(scene, inside ? eye : model);
-      wake();
+      await settle();
     },
     startTour: () => {
       const [x, z] = stops[0].at;
