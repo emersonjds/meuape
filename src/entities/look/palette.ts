@@ -78,6 +78,9 @@ const texturesOf = async ({ surface, metres = 1, turned = false, plain = false }
   return { map, normalMap, roughnessMap };
 };
 
+export const fetchLook = (...looks: Look[]) =>
+  Promise.allSettled(Object.values(mergeLooks(...looks)).map(texturesOf));
+
 let latest = 0;
 export const applyLook = async (...looks: Look[]) => {
   const request = ++latest,

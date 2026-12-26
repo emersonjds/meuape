@@ -1,8 +1,9 @@
 import { type ViewId, views } from '../entities/apartment/plan';
 import { type BuiltDecor, buildDecor, type DecorId } from '../entities/decor/decors';
-import { applyLook } from '../entities/look/palette';
+import { applyLook, fetchLook } from '../entities/look/palette';
 import { type Choice, choiceHash, looksOf, readChoice } from '../features/switch-look/choice';
 import type { Move } from '../features/walk/walk';
+import { createScreenLock } from '../shared/lib/awake';
 import { mountDecorPanel } from '../widgets/decor-panel/decor-panel';
 import { createTourBar } from '../widgets/tour-bar/tour-bar';
 import { createViewer } from '../widgets/viewer/viewer';
@@ -24,6 +25,8 @@ const say = (message: string, failed = false) => {
   retry.hidden = !failed;
 };
 
+const nextTask = () => new Promise((resolve) => setTimeout(resolve));
+
 const announceOffline = () => {
   if (!status.hidden) return;
   const message = 'Pronto para usar sem internet.';
@@ -37,7 +40,9 @@ const start = () => {
   let choice = readChoice(flags),
     latest = 0;
   const built = new Map<DecorId, BuiltDecor>(),
-    furnished = new Set<DecorId>();
+    furnished = new Map<DecorId, Promise<number>>();
+  void fetchLook(...looksOf(choice));
+  const keepScreenOn = createScreenLock();
   const renderTour = createTourBar(byId('tour-bar', HTMLElement));
   const navigation = byId('views', HTMLElement);
   const markView = (id: string) => {
@@ -50,7 +55,10 @@ const start = () => {
   const viewer = createViewer(
     byId('stage', HTMLElement),
     byId('labels', HTMLDivElement),
-    (tour) => renderTour(tour, choice.decor),
+    (tour) => {
+      renderTour(tour, choice.decor);
+      keepScreenOn(tour?.state === 'walking' || tour?.state === 'looking');
+    },
     markView,
   );
 
@@ -59,19 +67,18 @@ const start = () => {
     choice = next;
     say('Montando a decoração…');
     try {
+      await nextTask();
       const decor = built.get(next.decor) ?? buildDecor(next.decor);
       built.set(next.decor, decor);
       if (!(await applyLook(...looksOf(next)))) return;
+      const furnishing = furnished.get(next.decor) ?? decor.loadModels();
+      furnished.set(next.decor, furnishing);
       await viewer.show(decor.layer);
       if (request !== latest) return;
-      if (furnished.has(next.decor)) {
-        say('');
-        return;
-      }
       say('Trazendo os móveis…');
-      furnished.add(next.decor);
-      const missing = await decor.loadModels();
-      viewer.refreshShadows();
+      const missing = await furnishing;
+      if (request !== latest) return;
+      await viewer.settle();
       if (request === latest)
         say(
           missing ? 'Alguns objetos não carregaram. Recarregue a página para tentar de novo.' : '',
