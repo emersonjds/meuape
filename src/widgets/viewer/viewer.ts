@@ -2,23 +2,48 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createCity } from '../../entities/apartment/city';
 import { createLights } from '../../entities/apartment/lights';
-import { roomLabels, stops, type View, type ViewId, views } from '../../entities/apartment/plan';
+import {
+  roomAt,
+  roomLabels,
+  type StopId,
+  stops,
+  type View,
+  type ViewId,
+  views,
+} from '../../entities/apartment/plan';
 import { buildShell } from '../../entities/apartment/shell';
 import { palette } from '../../entities/look/palette';
 import { aim, createTour, EYE_HEIGHT, type Tour } from '../../features/tour/tour';
-import { blockedBy, isMove, keyMap, type Move, type Pose, walk } from '../../features/walk/walk';
+import {
+  blockedBy,
+  clampFov,
+  isMove,
+  keyMap,
+  type Move,
+  type Pose,
+  pinchFov,
+  restingFov,
+  walk,
+} from '../../features/walk/walk';
 import { createAdaptiveRatio } from '../../shared/lib/adaptive-ratio';
+import { distance, type Finger, twist } from '../../shared/lib/gesture';
 import type { Blocked } from '../../shared/lib/grid-path';
 import { mergeStatic } from '../../shared/scene/merge';
 import type { Layer } from '../../shared/scene/primitives';
 import { createStage, isCompact } from '../../shared/scene/stage';
 
+const TOUCH_RATIO = 1.5;
+const REST = 160;
+const DOUBLE_TAP = 320;
+const FINGERTIP = 24;
+const TABLETOP = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.4);
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 
 export const createViewer = (
   container: HTMLElement,
   labelContainer: HTMLElement,
   onTour: (tour: Tour | null) => void,
+  onEnter: (room: StopId) => void,
 ) => {
   const compact = isCompact(),
     { renderer, scene, environment } = createStage(container),
@@ -38,10 +63,16 @@ export const createViewer = (
     maxPolarAngle: 1.45,
     minDistance: 3,
     maxDistance: 38,
+    zoomToCursor: true,
+    maxTargetRadius: 4.5,
   });
+  orbit.cursor.set(3.6, 0, 2.9);
 
   const fullRatio = Math.min(devicePixelRatio, 2),
-    adaptive = createAdaptiveRatio(fullRatio),
+    adaptive = compact
+      ? createAdaptiveRatio(fullRatio, TOUCH_RATIO, 1)
+      : createAdaptiveRatio(fullRatio),
+    fingers = new Map<number, Finger>(),
     moves = new Set<Move>();
   let pose: Pose = { x: 1.15, z: 0.35, yaw: 0, pitch: 0 },
     inside = false,
@@ -55,11 +86,15 @@ export const createViewer = (
     pending = 0,
     scheduled = false,
     last = 0,
-    drag: [number, number] | null = null;
+    sharpening = 0,
+    modelView: ViewId = 'maquete',
+    touched: Finger | null = null,
+    tapped: { point: Finger; at: number } | null = null;
 
   const wake = (frames = 2) => {
     pending = Math.max(pending, frames);
     if (scheduled) return;
+    clearTimeout(sharpening);
     scheduled = true;
     last = 0;
     requestAnimationFrame(frame);
@@ -97,6 +132,15 @@ export const createViewer = (
     renderer.render(scene, inside ? eye : model);
     placeLabels();
   };
+  const sharpen = () => {
+    setRatio(fullRatio);
+    draw();
+  };
+  const setFov = (degrees: number) => {
+    eye.fov = degrees;
+    eye.updateProjectionMatrix();
+    wake();
+  };
   const reportTour = (previous: string) => {
     if (!tour || previous === `${tour.index}${tour.state}`) return;
     onTour(tour);
@@ -121,15 +165,14 @@ export const createViewer = (
       reportTour(before);
     }
     if (orbit.enabled) orbit.update();
+    setRatio(elapsed ? adaptive.sample(elapsed) : adaptive.current());
+    draw();
     if (pending > 0) {
-      setRatio(elapsed ? adaptive.sample(elapsed) : adaptive.current());
-      draw();
       requestAnimationFrame(frame);
       return;
     }
     scheduled = false;
-    setRatio(fullRatio);
-    draw();
+    if (renderer.getPixelRatio() !== fullRatio) sharpening = setTimeout(sharpen, REST);
   };
 
   const applyLight = () => {
@@ -165,24 +208,39 @@ export const createViewer = (
     }
   };
 
+  const frameModel = (id: ViewId) => {
+    modelView = id;
+    const reach =
+      width < height ? Math.min(3, (1.32 * height) / width) : Math.max(1, (1.5 * height) / width);
+    orbit.target.set(3.6, 0, id === 'cima' ? 3 : 2.9);
+    model.position.set(
+      ...(id === 'cima'
+        ? ([3.6, 12.6 * reach, 3.01] as const)
+        : ([3.6 + 4.2 * reach, 8.6 * reach, 2.75 + 7.4 * reach] as const)),
+    );
+    orbit.update();
+  };
+
   const go = (id: ViewId) => {
     const view: View = views[id];
     stopTour();
     if (view.at && view.look) {
       const [x, , z] = view.at;
       pose = { x, z, ...aim(x, z, view.look) };
-    } else {
-      const reach =
-        width < height ? Math.min(3, (1.32 * height) / width) : Math.max(1, (1.5 * height) / width);
-      orbit.target.set(3.6, 0, id === 'cima' ? 3 : 2.9);
-      model.position.set(
-        ...(id === 'cima'
-          ? ([3.6, 12.6 * reach, 3.01] as const)
-          : ([3.6 + 4.2 * reach, 8.6 * reach, 2.75 + 7.4 * reach] as const)),
-      );
-      orbit.update();
-    }
+    } else frameModel(id);
     setInside(Boolean(view.at));
+  };
+
+  const raycaster = new THREE.Raycaster(),
+    pointed = new THREE.Vector3();
+  const enter = ([x, y]: Finger) => {
+    raycaster.setFromCamera(new THREE.Vector2((x / width) * 2 - 1, 1 - (y / height) * 2), model);
+    const room = raycaster.ray.intersectPlane(TABLETOP, pointed) && roomAt(pointed.x, pointed.z);
+    if (!room) return;
+    const [atX, atZ] = room.at;
+    pose = { x: atX, z: atZ, ...aim(atX, atZ, room.look) };
+    setInside(true);
+    onEnter(room.id);
   };
 
   addEventListener('keydown', (event) => {
@@ -197,39 +255,61 @@ export const createViewer = (
   });
   addEventListener('blur', () => moves.clear());
   canvas.addEventListener('pointerdown', (event) => {
-    if (inside) {
-      takeOver();
-      drag = [event.clientX, event.clientY];
-      canvas.setPointerCapture(event.pointerId);
-    }
+    fingers.set(event.pointerId, [event.clientX, event.clientY]);
+    touched = fingers.size === 1 ? [event.clientX, event.clientY] : null;
+    if (!inside) return;
+    takeOver();
+    canvas.setPointerCapture(event.pointerId);
   });
   canvas.addEventListener('pointermove', (event) => {
-    if (!drag || !inside) return;
+    const before = fingers.get(event.pointerId);
+    if (!before) return;
+    const after: Finger = [event.clientX, event.clientY];
+    fingers.set(event.pointerId, after);
+    if (fingers.size > 1) {
+      const other = [...fingers].find(([id]) => id !== event.pointerId)?.[1] ?? after;
+      if (inside) setFov(pinchFov(eye.fov, distance(before, other), distance(after, other)));
+      else orbit.rotateLeft(-twist(other, before, after));
+      return;
+    }
+    if (!inside) return;
     pose = {
       ...pose,
-      yaw: pose.yaw + (event.clientX - drag[0]) * 0.0042,
-      pitch: clamp(pose.pitch + (event.clientY - drag[1]) * 0.0042, -1.2, 1.1),
+      yaw: pose.yaw + (after[0] - before[0]) * 0.0042,
+      pitch: clamp(pose.pitch + (after[1] - before[1]) * 0.0042, -1.2, 1.1),
     };
-    drag = [event.clientX, event.clientY];
     wake();
   });
+  canvas.addEventListener('pointerup', (event) => {
+    const point: Finger = [event.clientX, event.clientY];
+    if (inside || !touched || distance(touched, point) > FINGERTIP) {
+      tapped = null;
+      return;
+    }
+    if (
+      tapped &&
+      event.timeStamp - tapped.at < DOUBLE_TAP &&
+      distance(tapped.point, point) < FINGERTIP
+    ) {
+      tapped = null;
+      enter(point);
+    } else tapped = { point, at: event.timeStamp };
+  });
   for (const type of ['pointerup', 'pointercancel'] as const)
-    canvas.addEventListener(type, () => {
-      drag = null;
+    canvas.addEventListener(type, (event) => {
+      fingers.delete(event.pointerId);
     });
   canvas.addEventListener(
     'wheel',
     (event) => {
-      if (!inside) return;
-      eye.fov = clamp(eye.fov + event.deltaY * 0.03, 40, 85);
-      eye.updateProjectionMatrix();
-      wake();
+      if (inside) setFov(clampFov(eye.fov + event.deltaY * 0.03));
     },
     { passive: true },
   );
   orbit.addEventListener('change', () => wake());
 
   const resize = () => {
+    const wasUpright = width < height;
     width = container.clientWidth;
     height = container.clientHeight;
     renderer.setSize(width, height);
@@ -237,9 +317,11 @@ export const createViewer = (
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
     }
-    wake();
+    setFov(restingFov(width / height));
+    if (!inside && wasUpright !== width < height) frameModel(modelView);
   };
   addEventListener('resize', resize);
+  canvas.addEventListener('webglcontextrestored', () => location.reload());
   setRatio(fullRatio);
   resize();
 
@@ -278,8 +360,7 @@ export const createViewer = (
     startTour: () => {
       const [x, z] = stops[0].at;
       if (!inside) pose = { x, z, ...aim(x, z, stops[0].look) };
-      eye.fov = 70;
-      eye.updateProjectionMatrix();
+      setFov(restingFov(width / height));
       tour = createTour({
         stops,
         blocked: (px, pz) => blocked(px, pz),

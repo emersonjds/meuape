@@ -29,8 +29,19 @@ const start = () => {
   const built = new Map<DecorId, BuiltDecor>(),
     furnished = new Set<DecorId>();
   const renderTour = createTourBar(byId('tour-bar', HTMLElement));
-  const viewer = createViewer(byId('stage', HTMLElement), byId('labels', HTMLDivElement), (tour) =>
-    renderTour(tour, choice.decor),
+  const navigation = byId('views', HTMLElement);
+  const markView = (id: string) => {
+    for (const button of navigation.querySelectorAll('button')) {
+      const current = button.dataset.view === id;
+      button.setAttribute('aria-pressed', String(current));
+      if (current) button.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
+  };
+  const viewer = createViewer(
+    byId('stage', HTMLElement),
+    byId('labels', HTMLDivElement),
+    (tour) => renderTour(tour, choice.decor),
+    markView,
   );
 
   const show = async (next: Choice) => {
@@ -63,11 +74,9 @@ const start = () => {
     void show(choice);
   };
 
-  const navigation = byId('views', HTMLElement);
   const go = (id: ViewId) => {
     viewer.go(id);
-    for (const button of navigation.querySelectorAll('button'))
-      button.setAttribute('aria-pressed', String(button.dataset.view === id));
+    markView(id);
   };
   const viewIds = Object.keys(views) as ViewId[];
   navigation.append(
@@ -106,8 +115,7 @@ const start = () => {
 
   const startTour = () => {
     if (!panel.hidden) decorate.click();
-    for (const button of navigation.querySelectorAll('button'))
-      button.setAttribute('aria-pressed', 'false');
+    markView('');
     viewer.startTour();
   };
   byId('start-tour', HTMLButtonElement).onclick = startTour;
