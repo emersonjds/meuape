@@ -35,7 +35,6 @@ const paintSkyline = (context: CanvasRenderingContext2D, width: number, height: 
     }
 };
 
-// Illustrative skyline, not the real view.
 export const createCity = () => {
   const canvas = document.createElement('canvas');
   canvas.width = 2048;

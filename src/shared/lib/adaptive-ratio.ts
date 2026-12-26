@@ -5,7 +5,6 @@ const SAMPLE = 8;
 const STEP = 0.25;
 const MAX_RAISES = 2;
 
-// Lowers the pixel ratio while frames are slow; two attempts to climb back, so it never oscillates.
 export const createAdaptiveRatio = (full: number, floor = 0.75) => {
   let ratio = full,
     total = 0,

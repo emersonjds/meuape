@@ -23,7 +23,6 @@ export const buildModular = () => {
   laundryCupboard(palette.cabinet);
   model('potted_plant_04', 0.28, 0.98, { y: 0.9 });
 
-  // living: sofa with overhead storage, media wall and two storage poufs
   split(0, 0.008, 0, CEILING, 2.6, 4.6, palette.accentWall);
   sofa(palette.sofa, palette.black);
   pillow(0.46, 0.7, 2.98, 0.4, palette.accentCloth, 0.25, 0.3);
@@ -56,7 +55,6 @@ export const buildModular = () => {
   model('standing_picture_frame_01', 2.28, 3.47, { y: 1.67, angle: -Math.PI / 2, parent: up });
   solid(2.06, 2.42, 3.32, 4.58);
 
-  // dining: table for four, chest bench against the wall
   box(low, 1.62, 2.3, 0.72, 0.75, 2.2, 3.22, palette.wood);
   legs(1.66, 2.26, 0.72, 2.24, 3.18, palette.black, 0.035);
   cupboard({ x: [2.04, 2.42], y: [0, 0.43], z: [2.2, 3.22], face: '-x', columns: 2 });
@@ -69,7 +67,6 @@ export const buildModular = () => {
   model('ceramic_vase_03', 1.96, 2.71, { y: 0.75, scale: 0.6 });
   solid(1.4, 2.42, 2.2, 3.24);
 
-  // terrace: chest bench with a small garden
   cupboard({ x: [0.02, 1.3], y: [0, 0.42], z: [5.2, 5.6], face: '-z', columns: 3 });
   box(low, 0.02, 1.3, 0.42, 0.47, 5.2, 5.6, palette.cloth, 0.02);
   slats(0.03, 4.76, 5.6, 0, 1.9, 1);
@@ -78,13 +75,11 @@ export const buildModular = () => {
   solid(0, 1.32, 5.18, 5.6);
   solid(1.95, 2.5, 5, 5.6);
 
-  // hall: shallow tilt-out shoe cupboard
   cupboard({ x: [3.3, 3.92], y: [0.1, 1.02], z: [1.2, 1.38], face: '+z', rows: 3 });
   box(low, 3.29, 3.93, 1.02, 1.05, 1.2, 1.39, palette.wood);
   split(3.34, 3.88, 1.25, 2.1, 1.2, 1.206, palette.mirror);
   solid(3.28, 3.94, 1.2, 1.38);
 
-  // suite: wardrobe to the ceiling, bridge over the bed, drawers under it
   slidingWardrobe(2, 0);
   split(7.185, 7.2, 0, CEILING, 1.8, 4.1, palette.wood);
   box(low, 4.98, 7.1, 0, 0.016, 1.98, 3.6, palette.rug);

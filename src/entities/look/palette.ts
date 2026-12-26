@@ -79,7 +79,6 @@ const texturesOf = async ({ surface, metres = 1, turned = false, plain = false }
 };
 
 let latest = 0;
-// Swaps every material at once, after its textures are ready. Resolves false when a newer look won the race.
 export const applyLook = async (...looks: Look[]) => {
   const request = ++latest,
     finishes = mergeLooks(...looks);

@@ -16,7 +16,6 @@ import { buildOffice } from '../furniture/office';
 import { palette } from '../look/palette';
 
 export const buildSilver = () => {
-  // kitchen
   box(low, 0.04, 0.55, 0, 0.1, 0.06, 1.86, palette.black);
   box(low, 0, 0.58, 0.1, 0.86, 0.06, 1.86, palette.cabinet);
   box(low, 0, 0.62, 0.86, 0.9, 0.04, 1.88, palette.stone);
@@ -60,7 +59,6 @@ export const buildSilver = () => {
   }
   solid(1.66, 2.42, 0, 1.18);
 
-  // living and dining
   split(0, 0.008, 0, CEILING, 2.6, 4.6, palette.accentWall);
   sofa(palette.sofa, palette.metal);
   pillow(0.46, 0.7, 2.98, 0.4, palette.leather, 0.25, 0.3);
@@ -98,7 +96,6 @@ export const buildSilver = () => {
   box(up, 2.392, 2.396, 1.5, 1.76, 2.5, 2.8, palette.leather);
   box(up, 2.388, 2.392, 1.66, 1.9, 2.68, 2.93, palette.metal);
 
-  // terrace
   cyl(low, 0.82, 5.25, 0.7, 0.72, 0.27, palette.metal);
   cyl(low, 0.82, 5.25, 0.02, 0.7, 0.02, palette.metal);
   cyl(low, 0.82, 5.25, -0.01, 0.02, 0.18, palette.metal);
@@ -108,10 +105,8 @@ export const buildSilver = () => {
   solid(0.1, 1.09, 4.95, 5.6);
   solid(2.1, 2.5, 5.1, 5.6);
 
-  // hall
   box(low, 2.62, 3.9, 0, 0.012, 1.42, 1.88, palette.rugAlt);
 
-  // suite
   split(7.188, 7.2, 0, CEILING, 1.8, 4.1, palette.accentWall);
   box(low, 5.62, 7.19, 0, 2.3, 1.22, 1.74, palette.cabinet);
   box(low, 5.64, 6.4, 0.04, 2.26, 1.74, 1.755, palette.mirror);

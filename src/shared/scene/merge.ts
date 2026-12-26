@@ -13,7 +13,6 @@ const withIndex = (source: THREE.BufferGeometry, range?: { start: number; count:
   return geometry;
 };
 
-// One draw call per material instead of one per board. Meshes under a `loose` holder are left alone.
 export const mergeStatic = (group: THREE.Group) => {
   const batches = new Map<string, Batch>();
   const collect = (

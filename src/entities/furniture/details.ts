@@ -23,7 +23,6 @@ const COVERS = [
 ];
 type Row = { x: Range; z: Range; y: number; height?: number; seed?: number };
 
-// A row of books along the longer side, standing on y.
 export const books = ({ x, z, y, height = 0.24, seed = 0 }: Row) => {
   const alongZ = z[1] - z[0] > x[1] - x[0],
     [start, end] = alongZ ? z : x;
@@ -193,7 +192,6 @@ const bathroom = (x: number, end: number) => {
     cyl(low, end - 0.07, z, 1.075, 1.075 + height, 0.026, material);
 };
 
-// Everyday objects every decor shares.
 export const livedIn = () => {
   skirting();
   kitchen();

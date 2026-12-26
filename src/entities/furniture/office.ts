@@ -189,7 +189,6 @@ const mediaWall = () => {
   cupboard({ x: [2.6, 2.9], y: [1.88, CEILING], z: [2.96, 3.9], face: '+x', columns: 2 });
   books({ x: [2.64, 2.8], z: [3.32, 3.86], y: 1.52 });
   headphones(2.73, 1.52, 3.12);
-  // full-height bookcase beside the opening
   niche({ x: [2.562, 2.8], y: [0, CEILING], z: [2.24, 2.9], face: '+x', shelves: 7 });
   for (let shelf = 0; shelf < 7; shelf++)
     books({
@@ -208,7 +207,6 @@ const tower = () => {
   for (const x of [x0 + 0.02, x1 - 0.05])
     for (const z of [z0 + 0.03, z1 - 0.07])
       box(low, x, x + 0.03, 0.75, 0.777, z, z + 0.04, palette.metal);
-  // mesh front with three intake fans
   box(low, x0 + 0.02, x1 - 0.02, 0.795, 1.215, z0 - 0.006, z0, palette.darkCloth);
   for (let fan = 0; fan < 3; fan++) {
     const y = 0.867 + fan * 0.138,
@@ -229,7 +227,6 @@ const tower = () => {
       arm.rotation.z = -turn + 0.4;
     }
   }
-  // glass side: board, tower cooler, memory and a three-fan graphics card
   box(low, x1, x1 + 0.002, 0.8, 1.21, z0 + 0.03, z1 - 0.03, palette.blackGloss);
   box(low, x1 + 0.002, x1 + 0.004, 0.98, 1.19, z0 + 0.15, z1 - 0.05, palette.cabinetAlt);
   for (let fin = 0; fin < 9; fin++)
@@ -272,7 +269,6 @@ const monitor = (x: number, z: number, angle: number, material: THREE.Material) 
   box(panel, -0.05, 0.05, -0.05, 0.05, 0.022, 0.045, palette.metal);
 };
 
-// Two closed laptops upright in one stand, cabled to the hub beside it.
 const laptopDock = (x: number, z: number) => {
   const dock = holder(low, x, 0.75, z, 0.35);
   box(dock, -0.065, 0.065, 0, 0.03, -0.09, 0.09, palette.black, 0.008);
@@ -353,7 +349,6 @@ const restCorner = () => {
   cyl(low, 4.47, 3.52, 0, 0.02, 0.11, palette.metal);
   cyl(low, 4.47, 3.52, 0.5, 0.52, 0.15, palette.wood);
   bookPile(4.46, 0.52, 3.52, 2);
-  // reading lamp that reaches over the recliner
   cyl(low, 4.52, 2.42, 0, 0.02, 0.11, palette.black);
   rod(low, [4.52, 0.02, 2.42], [4.52, 1.25, 2.42], 0.009, palette.black);
   rod(up, [4.52, 1.25, 2.42], [4.52, 1.62, 2.42], 0.009, palette.black);
@@ -410,7 +405,6 @@ const trackLight = () => {
   }
 };
 
-// Second bedroom: work and play share one bench and one PC; the recliner faces the TV.
 export const buildOffice = () => {
   split(2.55, 2.562, 0, CEILING, 2.2, 4.6, palette.accentWall);
   box(low, 2.96, 4.5, 0, 0.014, 2.72, 3.88, palette.rugAlt);

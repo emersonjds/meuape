@@ -64,7 +64,6 @@ export const nearestFree = (blocked: Blocked, point: Point): Point => {
   return found ? pointOf(found.cell) : point;
 };
 
-// Shortest walk on a 5 cm grid, straightened wherever the line of sight is free.
 export const findPath = (blocked: Blocked, from: Point, to: Point): Point[] | null => {
   const isBlocked = (cell: number) => blocked(...pointOf(cell));
   const goal = cellOf(nearestFree(blocked, to));

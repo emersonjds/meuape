@@ -170,7 +170,6 @@ const divide = ([start, end]: Range, parts: number) =>
     ],
   );
 
-// Fitted cupboard: flat fronts over a dark reveal. Side by side leaves slide on two tracks; a single column holds drawers.
 export const cupboard = ({
   x,
   y,
@@ -183,7 +182,6 @@ export const cupboard = ({
   const [x0, x1] = x,
     [z0, z1] = z;
   const alongZ = face.endsWith('x');
-  // A slab parallel to the front, from `near` to `far` behind it.
   const slice = (near: number, far: number, margin: number, material: Surface) => {
     const bottom = y[0] + margin,
       top = y[1] - margin;
@@ -231,7 +229,6 @@ export const cupboard = ({
   store((x1 - x0) * (y[1] - y[0]) * (z1 - z0));
 };
 
-// Suite wardrobe: leaves on two tracks, one of them mirrored.
 export const slidingWardrobe = (leaves: number, mirrored: number) => {
   const [start, end] = [5.62, 7.19],
     width = (end - start) / leaves;
@@ -256,7 +253,6 @@ export const slidingWardrobe = (leaves: number, mirrored: number) => {
   solid(5.6, 7.2, 1.2, 1.78);
 };
 
-// Open shelving with a lit back edge.
 export const niche = ({ x, y, z, face, shelves }: Volume & { shelves: number }) => {
   const [x0, x1] = x,
     [z0, z1] = z,

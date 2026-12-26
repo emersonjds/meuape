@@ -19,7 +19,6 @@ export const buildLuxury = () => {
   laundryCupboard(palette.cabinet);
   model('ceramic_vase_02', 0.3, 0.98, { y: 0.9, scale: 0.7 });
 
-  // living and dining
   split(0, 0.008, 0, CEILING, 2.6, 4.6, palette.accentWall);
   wallPanels(0.008, 2.6, 4.6, 3);
   model('sofa_02', 0.46, 3.57, { angle: Math.PI / 2 });
@@ -58,18 +57,15 @@ export const buildLuxury = () => {
   box(up, 0, 0.22, 2.4, CEILING, 2.6, 4.45, palette.ceiling);
   box(up, 0.22, 0.232, 2.42, 2.45, 2.6, 4.45, palette.glow).castShadow = false;
 
-  // terrace
   model('outdoor_table_chair_set_01', 0.64, 5.22, { angle: Math.PI / 2, without: 'chair_02' });
   model('potted_plant_01', 2.33, 5.27, { y: 0.68, scale: 0.75 });
   model('potted_plant_04', 0.84, 5.22, { y: 0.73, scale: 0.7 });
   solid(0, 1.24, 4.86, 5.6);
   solid(2, 2.5, 5, 5.6);
 
-  // hall
   box(low, 2.62, 3.9, 0, 0.012, 1.42, 1.88, palette.rug);
   model('ornate_mirror_01', 3.62, 1.217, { y: 1.1, scale: 1.2, parent: up });
 
-  // suite
   split(7.185, 7.2, 0, CEILING, 1.8, 4.1, palette.wood);
   for (let panel = 0; panel < 5; panel++)
     split(7.11, 7.185, 0.3, 1.24, 1.84 + panel * 0.444, 2.276 + panel * 0.444, palette.linen);

@@ -71,7 +71,6 @@ const original: Style = {
   look: {},
 };
 
-// Order and figures: average monthly Google Brasil searches, Oct 2025 to Aug 2026, study by Inflow.
 export const styles: readonly Style[] = [
   original,
   {

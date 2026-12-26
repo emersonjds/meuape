@@ -43,7 +43,6 @@ const wall = (
   piece(cursor, alongX ? x1 : z1, 0, CEILING);
 };
 
-// Walls, openings and wet rooms, measured on the floor plan.
 export const buildShell = () => {
   const layer = createLayer(),
     roof = new THREE.Group();
@@ -83,7 +82,6 @@ export const buildShell = () => {
   box(roof, 4.8, 7.34, CEILING, CEILING + 0.12, -0.14, 4.24, palette.ceiling);
   box(roof, -0.14, 2.62, CEILING, CEILING + 0.12, 4.74, 5.72, palette.ceiling);
 
-  // doors, windows, terrace guard
   split(0.73, 1.57, 0, 2.1, -0.1, -0.05, palette.wood);
   box(low, 1.44, 1.47, 0.98, 1.12, -0.05, 0, palette.metal);
   for (const {
@@ -143,7 +141,6 @@ export const buildShell = () => {
   curtain(4.34, 4.62, 4.53, 0.8);
   rail(2.58, 4.63, 4.53);
 
-  // air conditioning: three indoor units, one louvred outdoor unit on the terrace
   for (const { x, wall: back } of airConditioners) {
     box(up, x - 0.4, x + 0.4, 2.18, 2.46, back - 0.21, back - 0.002, palette.white, 0.03);
     box(up, x - 0.37, x + 0.37, 2.176, 2.2, back - 0.19, back - 0.06, palette.black, 0.008);
@@ -158,7 +155,6 @@ export const buildShell = () => {
   for (const z of [4.77, 5.58]) box(low, 2.1, 2.56, 0, 0.64, z, z + 0.03, palette.wood);
   solid(2.08, 2.58, 4.74, 5.64);
 
-  // bathrooms
   const bath = (x: number, x1: number) => {
     const glassX = x1 - 0.8;
     split(glassX, x1 - 0.001, 0, 2.3, 0.28, 0.29, palette.showerTile);
@@ -200,7 +196,6 @@ export const buildShell = () => {
   bath(2.55, 4.65);
   bath(4.8, 7.2);
 
-  // ceiling spots
   const spots = [
     [0.95, 0.7],
     [0.95, 1.7],

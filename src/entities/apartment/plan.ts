@@ -33,14 +33,12 @@ export const stops = [
 export type Stop = { id: StopId; label: string; at: Point; look: Vector };
 export type StopId = (typeof stops)[number]['id'];
 
-// Indoor units hang on the facade wall, over the openings; x is their centre.
 export const airConditioners = [
   { room: 'sala', x: 1.25, wall: 4.6 },
   { room: 'escritório', x: 3.745, wall: 4.6 },
   { room: 'suíte', x: 6, wall: 4.1 },
 ] as const;
 
-// Open position of each leaf: it runs on a rail in front of the wall beside the opening.
 export const slidingDoors = [
   { room: 'office', leaf: [3.83, 4.6, 2.206, 2.241], opening: 3.12 },
   { room: 'main bathroom', leaf: [3.2, 3.84, 1.055, 1.09], opening: 2.63 },

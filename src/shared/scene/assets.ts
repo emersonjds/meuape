@@ -118,7 +118,6 @@ const fill = async ({ id, holder, without, tint }: Order) => {
   holder.add(object);
 };
 
-// Hands over the models ordered since the last call; the decor decides when to download them.
 export const takeModels = () => {
   const batch = orders;
   orders = [];
