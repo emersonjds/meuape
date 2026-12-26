@@ -60,6 +60,17 @@ it('retries a texture that failed', async () => {
   await expect(applyLook({ wall: { surface: 'unknown' } })).rejects.toThrow('Missing asset');
 });
 
+it('starts below full sharpness when asked and climbs while frames are fast', () => {
+  const ratio = createAdaptiveRatio(2, 1.25);
+  expect(ratio.current()).toBe(1.25);
+  for (let i = 0; i < 80; i++) ratio.sample(8);
+  expect(ratio.current()).toBe(1.75);
+  const touch = createAdaptiveRatio(2, 1.5, 1);
+  for (let i = 0; i < 80; i++) touch.sample(40);
+  expect(touch.current()).toBe(1);
+  expect(createAdaptiveRatio(1, 1.5).current()).toBe(1);
+});
+
 it('lowers the pixel ratio on slow frames and tries full sharpness again', () => {
   const ratio = createAdaptiveRatio(2);
   const feed = (milliseconds: number, frames = 8) => {

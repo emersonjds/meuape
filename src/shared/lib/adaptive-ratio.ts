@@ -5,8 +5,8 @@ const SAMPLE = 8;
 const STEP = 0.25;
 const MAX_RAISES = 2;
 
-export const createAdaptiveRatio = (full: number, floor = 0.75) => {
-  let ratio = full,
+export const createAdaptiveRatio = (full: number, start = full, floor = 0.75) => {
+  let ratio = Math.min(start, full),
     total = 0,
     count = 0,
     raises = 0;
